@@ -9,8 +9,66 @@
 
 ---
 
+## Instalación rápida y desbloqueo (empezar acá)
+
+### Instalar desde el DMG (sin compilar)
+
+1. Descargá el instalador desde la página de releases:
+   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.0** → archivo **`ApuntesMD-1.0.0.dmg`**.
+2. Hacé doble clic en `ApuntesMD-1.0.0.dmg` para montarlo. Se abre una ventana con:
+   - **`ApuntesMD.app`** (la aplicación).
+   - Un acceso directo a **`/Applications`**.
+   - **`MANUAL_DE_USUARIO.md`** (este manual) y **`LICENSE`**.
+3. Arrastrá **`ApuntesMD.app`** al acceso directo **Aplicaciones**.
+4. Expulsá el DMG.
+5. Abrí **Aplicaciones** y hacé **clic derecho sobre ApuntesMD → Abrir → Abrir**. La app está firmada localmente (ad-hoc) y no está notarizada por Apple, así que la primera vez macOS pide confirmación.
+6. Abrí la app una vez y cerrá el editor con el botón rojo (la app se cierra por completo, pero deja registrado el widget).
+
+### Desbloquear la app y el widget si macOS no los deja usar
+
+**Si al abrir la app aparece «No se puede abrir porque proviene de un desarrollador no identificado»:**
+
+- Probá primero **clic derecho sobre la app → Abrir → Abrir**.
+- Si no aparece la opción **Abrir**, andá a **Configuración del Sistema → Privacidad y seguridad**, bajá hasta la sección de seguridad y tocá **Abrir de todos modos**.
+- O por Terminal quitá la cuarentena de macOS:
+
+```bash
+sudo xattr -dr com.apple.quarantine "/Applications/ApuntesMD.app"
+open "/Applications/ApuntesMD.app"
+```
+
+**Si el widget no aparece en la galería o no se puede agregar:**
+
+1. Asegurate de que la app esté en `/Applications/ApuntesMD.app` y que la hayas abierto al menos una vez.
+2. Si venías de otra Mac, desbloqueá primero la app como se indicó arriba y volvé a abrirla.
+3. Registrá la extensión del widget manualmente si hace falta:
+
+```bash
+pluginkit -a "/Applications/ApuntesMD.app/Contents/PlugIns/ApuntesMDWidget.appex"
+pluginkit -m -p com.apple.widgetkit-extension | grep -i apuntesmd
+```
+
+4. Cerrá y volvé a abrir la galería de widgets: **clic derecho en el escritorio → Editar widgets → buscar ApuntesMD**.
+5. Si el widget ya estaba en el escritorio y quedó bloqueado, en blanco o sin responder, quitalo (clic derecho → Quitar widget) y volvé a agregarlo.
+6. Si el widget no se ve o se ve oscuro, revisá **Configuración del Sistema → Escritorio y Dock → Widgets → Atenuar widgets en el escritorio: Nunca** y **Apariencia → Estilo de íconos y widgets: Predeterminado**.
+
+> **Requisitos:** macOS 26 o superior en Mac con Apple Silicon (arm64). La app no está notarizada; el aviso de Gatekeeper es esperable y se resuelve una sola vez con los pasos anteriores.
+
+### Después de instalar
+
+- **Agregar el widget:** clic derecho en el escritorio → **Editar widgets** → buscar **ApuntesMD** → arrastrarlo al escritorio.
+- **Editar:** hacé clic en el widget y se abre el editor en esa nota.
+- **Manual dentro de la app:** menú **Ayuda → Manual de usuario** (también botón **?** en el pie del editor, y archivo `MANUAL_DE_USUARIO.md` incluido en el DMG y en los recursos de la app).
+
+### Instalar desde el código fuente (requiere compilar)
+
+Ver [3. Instalación y primera puesta en marcha](#3-instalación-y-primera-puesta-en-marcha): requiere Xcode, XcodeGen y ejecutar `./scripts/install.sh`.
+
+---
+
 ## Índice
 
+- [Instalación rápida y desbloqueo](#instalación-rápida-y-desbloqueo-empezar-acá)
 1. [Qué es ApuntesMD](#1-qué-es-apuntesmd)
 2. [Conceptos clave](#2-conceptos-clave)
 3. [Instalación y primera puesta en marcha](#3-instalación-y-primera-puesta-en-marcha)
@@ -187,6 +245,7 @@ Otros scripts útiles:
 ```bash
 ./scripts/build.sh   # solo compila y deja la app en build/ApuntesMD.app
 ./scripts/run.sh     # abre /Applications/ApuntesMD.app (si no está, la instala)
+./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.0.dmg
 ```
 
 ### 3.4 Primera apertura
@@ -766,6 +825,7 @@ ApuntesMD es completamente local:
 | `⌘Z` | Deshacer edición |
 | `⇧⌘Z` | Rehacer edición |
 | `⌘F` | Buscar en la nota actual (barra de búsqueda del editor) |
+| `⌘?` | Abrir el manual de usuario dentro de la app |
 | `⌘W` | Cerrar el editor (y salir de la app) |
 | `⌘Q` | Salir de la app |
 | `⌘C`, `⌘X`, `⌘A` | Copiar, cortar, seleccionar todo (comportamiento estándar del editor) |
@@ -778,6 +838,7 @@ ApuntesMD es completamente local:
 | Doble clic en lengüeta | Cambiar a la nota y enfocar el título para renombrar |
 | Clic derecho en lengüeta | Menú contextual **Renombrar** |
 | Clic en botón **+** de lengüetas | Crear nota nueva |
+| Clic en **?** del pie | Abrir el manual de usuario |
 | Clic en el **ojo** del pie | Ver vista previa |
 | Clic en el **lápiz** del pie | Volver a editar Markdown |
 | Clic en **papelera** | Eliminar la nota actual (con confirmación) |
@@ -1070,6 +1131,7 @@ ApuntesMD/
 │   ├── App/ApuntesMDApp.swift           App, URL scheme, delegado y cierre al cerrar ventana
 │   ├── Models/NoteStore.swift           Estado, guardado instantáneo, recarga de widgets
 │   ├── Views/EditorView.swift           Interfaz del editor con lengüetas
+│   ├── Views/UserManualView.swift       Visor del manual dentro de la app
 │   ├── Views/EditorWindowSupport.swift  Fondo y configuración de ventana
 │   ├── Views/MarkdownTextView.swift     NSTextView con pegado enriquecido → Markdown
 │   ├── Views/MarkdownPreview.swift      Vista previa del Markdown
@@ -1086,6 +1148,7 @@ ApuntesMD/
 │   ├── build.sh                         Genera proyecto y compila
 │   ├── install.sh                       Instala en /Applications y registra widget
 │   ├── run.sh                           Abre la app instalada
+│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.0.dmg (app + manual + licencia)
 │   └── make_icon.swift                  Generador del icono
 ├── ApuntesMD.xcodeproj                  Generado por XcodeGen
 └── build/ApuntesMD.app                  Copia compilada

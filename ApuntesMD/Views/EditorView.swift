@@ -4,6 +4,7 @@ struct EditorView: View {
     @EnvironmentObject private var store: NoteStore
     @State private var showPreview = false
     @State private var showDeleteConfirmation = false
+    @State private var showManual = false
     @FocusState private var titleFocused: Bool
 
     private let ink = Color.black.opacity(0.86)
@@ -21,6 +22,12 @@ struct EditorView: View {
         .background(EditorBackground())
         .preferredColorScheme(.light)
         .background(EditorWindowConfigurator())
+        .sheet(isPresented: $showManual) {
+            UserManualView()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .showUserManual)) { _ in
+            showManual = true
+        }
         .confirmationDialog(
             "¿Eliminar esta nota?",
             isPresented: $showDeleteConfirmation,
@@ -217,6 +224,19 @@ struct EditorView: View {
             .buttonStyle(.plain)
             .help("Exportar como .md (⌘E)")
             .padding(.leading, 4)
+
+            Button {
+                showManual = true
+            } label: {
+                Image(systemName: "questionmark.circle")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.black.opacity(0.55))
+                    .frame(width: 28, height: 24)
+                    .background(Color.black.opacity(0.05), in: Capsule())
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .help("Manual de usuario (⌘?)")
 
             modeToggle
         }

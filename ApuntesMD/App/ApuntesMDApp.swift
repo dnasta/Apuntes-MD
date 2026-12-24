@@ -2,6 +2,10 @@ import SwiftUI
 import AppKit
 import WidgetKit
 
+extension Notification.Name {
+    static let showUserManual = Notification.Name("ApuntesMD.showUserManual")
+}
+
 @main
 struct ApuntesMDApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
@@ -39,6 +43,12 @@ struct ApuntesMDApp: App {
                     store.exportSelectedNote()
                 }
                 .keyboardShortcut("e", modifiers: .command)
+            }
+            CommandGroup(replacing: .help) {
+                Button("Manual de usuario") {
+                    NotificationCenter.default.post(name: .showUserManual, object: nil)
+                }
+                .keyboardShortcut("?", modifiers: .command)
             }
         }
     }

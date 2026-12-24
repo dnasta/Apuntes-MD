@@ -26,6 +26,8 @@ targets:
         excludes:
           - Info.plist
       - path: Shared
+      - path: MANUAL_DE_USUARIO.md
+        buildPhase: resources
     info:
       path: ApuntesMD/Info.plist
       properties:

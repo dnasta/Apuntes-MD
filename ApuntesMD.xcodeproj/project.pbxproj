@@ -24,8 +24,10 @@
 		83CB58E57B02D5D424FCC558 /* ApuntesMDWidgetEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F117623A27E3FFA08B1AD3D /* ApuntesMDWidgetEntryView.swift */; };
 		8C272481C9744D3A712BCA5F /* EditorWindowSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56CA83CACAC47AC9E268C09D /* EditorWindowSupport.swift */; };
 		8E5357EC21A5323652A5A36E /* AttributedToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1584F369152C442DCA6E35 /* AttributedToMarkdown.swift */; };
+		B6F9C790B863792F8A2BB1D7 /* MANUAL_DE_USUARIO.md in Resources */ = {isa = PBXBuildFile; fileRef = A49199B691F1DF37A28AE32E /* MANUAL_DE_USUARIO.md */; };
 		BC54F0C32B5084807972CC8E /* RichTextToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A5E2EE6FD33E1AD0D44E278 /* RichTextToMarkdown.swift */; };
 		D5AADD21FAD047BAB2597644 /* HTMLToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30D86D9EAAB783B33318B08B /* HTMLToMarkdown.swift */; };
+		D6253757AB7B3C2F62FE66D8 /* UserManualView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9BA83A287A9343F16F16A23 /* UserManualView.swift */; };
 		D682C81D2A10CB59A96668DD /* ApuntesMDWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 27287E7B8B2D09B63DAE41E8 /* ApuntesMDWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E0D290AC5760F21334CE4984 /* AttributedToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1584F369152C442DCA6E35 /* AttributedToMarkdown.swift */; };
 		EDA514F3D06CC0D0DC7F5FAD /* ApuntesMDApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F224ABFAFB2BFDEC4936FF3C /* ApuntesMDApp.swift */; };
@@ -68,10 +70,12 @@
 		7A083252865DD50A13C16448 /* SharedNoteStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedNoteStorage.swift; sourceTree = "<group>"; };
 		7A1584F369152C442DCA6E35 /* AttributedToMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributedToMarkdown.swift; sourceTree = "<group>"; };
 		80F5ACBAC3718CE703A5B806 /* Note.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Note.swift; sourceTree = "<group>"; };
+		A49199B691F1DF37A28AE32E /* MANUAL_DE_USUARIO.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = MANUAL_DE_USUARIO.md; sourceTree = "<group>"; };
 		B13493932D3610F42EB6113D /* ApuntesMDWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApuntesMDWidget.swift; sourceTree = "<group>"; };
 		D7754B1CC9BE3F794CBB5E98 /* MarkdownPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownPreview.swift; sourceTree = "<group>"; };
 		DB50E4CB45FD18CAA000A605 /* NoteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteStore.swift; sourceTree = "<group>"; };
 		DE005538C8761F9D245A44A5 /* ApuntesMDWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApuntesMDWidgetBundle.swift; sourceTree = "<group>"; };
+		E9BA83A287A9343F16F16A23 /* UserManualView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserManualView.swift; sourceTree = "<group>"; };
 		EF5D61BA85A63A12A93F198C /* ApuntesMD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ApuntesMD.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F224ABFAFB2BFDEC4936FF3C /* ApuntesMDApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApuntesMDApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -80,6 +84,7 @@
 		1DA2356063C9CA872C001B74 = {
 			isa = PBXGroup;
 			children = (
+				A49199B691F1DF37A28AE32E /* MANUAL_DE_USUARIO.md */,
 				A24EAF4407AC4A83161828A4 /* ApuntesMD */,
 				316D36478CF2C1DEDE39060A /* ApuntesMDWidget */,
 				37F04CA7C041E1DAB36C4E19 /* Shared */,
@@ -145,6 +150,7 @@
 				56CA83CACAC47AC9E268C09D /* EditorWindowSupport.swift */,
 				D7754B1CC9BE3F794CBB5E98 /* MarkdownPreview.swift */,
 				1680FB577AFFB22EA5E128F0 /* MarkdownTextView.swift */,
+				E9BA83A287A9343F16F16A23 /* UserManualView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -242,6 +248,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6E179F6F3C5DA9BE0B14D9A4 /* Assets.xcassets in Resources */,
+				B6F9C790B863792F8A2BB1D7 /* MANUAL_DE_USUARIO.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -263,6 +270,7 @@
 				1CE96E435C991024532C68A8 /* NoteStore.swift in Sources */,
 				BC54F0C32B5084807972CC8E /* RichTextToMarkdown.swift in Sources */,
 				4F95EB5E2A28C093BA6181CE /* SharedNoteStorage.swift in Sources */,
+				D6253757AB7B3C2F62FE66D8 /* UserManualView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
