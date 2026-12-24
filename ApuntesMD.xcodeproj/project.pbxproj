@@ -10,6 +10,7 @@
 		056C6A00988C79446AD8AC61 /* ApuntesMDWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B13493932D3610F42EB6113D /* ApuntesMDWidget.swift */; };
 		065906A2D7EE1D20E20580A2 /* ApuntesMDWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE005538C8761F9D245A44A5 /* ApuntesMDWidgetBundle.swift */; };
 		0B07ED41C59CC0098448292D /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80F5ACBAC3718CE703A5B806 /* Note.swift */; };
+		0E80CE2AA2DC12102874EC5E /* ColorWheelPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2231328341B2B382C4BD1A2F /* ColorWheelPicker.swift */; };
 		1CE96E435C991024532C68A8 /* NoteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB50E4CB45FD18CAA000A605 /* NoteStore.swift */; };
 		348E481A904AA5DF091033C3 /* NoteWidgetConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF2D297932CB31053991842 /* NoteWidgetConfiguration.swift */; };
 		3C8D586CBAEDC7F43A04228B /* SharedNoteStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A083252865DD50A13C16448 /* SharedNoteStorage.swift */; };
@@ -62,6 +63,7 @@
 /* Begin PBXFileReference section */
 		0F117623A27E3FFA08B1AD3D /* ApuntesMDWidgetEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApuntesMDWidgetEntryView.swift; sourceTree = "<group>"; };
 		1680FB577AFFB22EA5E128F0 /* MarkdownTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownTextView.swift; sourceTree = "<group>"; };
+		2231328341B2B382C4BD1A2F /* ColorWheelPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorWheelPicker.swift; sourceTree = "<group>"; };
 		27287E7B8B2D09B63DAE41E8 /* ApuntesMDWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ApuntesMDWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		30D86D9EAAB783B33318B08B /* HTMLToMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLToMarkdown.swift; sourceTree = "<group>"; };
 		39AED64052A2704007FBA0F1 /* ColorMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorMarkdown.swift; sourceTree = "<group>"; };
@@ -150,6 +152,7 @@
 		E667CF1FE4BD6245D262F74F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				2231328341B2B382C4BD1A2F /* ColorWheelPicker.swift */,
 				4529FC100C1DC95AF5D1700D /* EditorView.swift */,
 				56CA83CACAC47AC9E268C09D /* EditorWindowSupport.swift */,
 				D7754B1CC9BE3F794CBB5E98 /* MarkdownPreview.swift */,
@@ -266,6 +269,7 @@
 				EDA514F3D06CC0D0DC7F5FAD /* ApuntesMDApp.swift in Sources */,
 				E0D290AC5760F21334CE4984 /* AttributedToMarkdown.swift in Sources */,
 				A17435147E1E4F719CB0311E /* ColorMarkdown.swift in Sources */,
+				0E80CE2AA2DC12102874EC5E /* ColorWheelPicker.swift in Sources */,
 				536DB35500CFD20586BFC9BA /* EditorView.swift in Sources */,
 				8C272481C9744D3A712BCA5F /* EditorWindowSupport.swift in Sources */,
 				D5AADD21FAD047BAB2597644 /* HTMLToMarkdown.swift in Sources */,
@@ -378,7 +382,7 @@
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
@@ -400,7 +404,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.3;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -483,7 +487,7 @@
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
@@ -499,7 +503,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.3;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

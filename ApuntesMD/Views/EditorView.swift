@@ -13,6 +13,7 @@ struct EditorView: View {
     @State private var showDeleteConfirmation = false
     @State private var showManual = false
     @State private var hexColor = "#e11"
+    @State private var showColorWheel = false
     @FocusState private var titleFocused: Bool
 
     private let ink = Color.black.opacity(0.86)
@@ -230,6 +231,24 @@ struct EditorView: View {
                     }
                     .buttonStyle(.plain)
                     .help("\(preset.name) (\(preset.hex))")
+                }
+
+                Button {
+                    showColorWheel = true
+                } label: {
+                    Image(systemName: "paintpalette")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(.black.opacity(0.68))
+                        .frame(width: 24, height: 22)
+                        .background(Color.black.opacity(0.07), in: Circle())
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .help("Selector visual de color (círculo RGB)")
+                .popover(isPresented: $showColorWheel, arrowEdge: .bottom) {
+                    ColorWheelPicker(hexColor: $hexColor) { hex in
+                        applyColor(hex)
+                    }
                 }
 
                 TextField("#e11", text: $hexColor)
