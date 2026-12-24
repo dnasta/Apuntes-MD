@@ -1,3 +1,29 @@
+# ApuntesMD
+
+**ApuntesMD es un widget de escritorio para macOS** que muestra una nota en Markdown por cada instancia colocada en el escritorio. Al hacer clic en el widget se abre un editor Markdown para esa nota; al cerrar el editor, la aplicación se cierra por completo. Permite tener varias notas y varios widgets, cada uno con su propia nota, con guardado instantáneo y sin cuentas ni servicios en la nube.
+
+## Funcionalidades principales
+
+- **Widget de escritorio nativo (WidgetKit)** en tamaños pequeño, mediano y grande, con fondo blanco y texto oscuro.
+- **Una nota por widget**, con asignación automática de una nota distinta a cada instancia nueva.
+- **Clic en el widget → editor de la nota** directamente; cerrar el editor cierra la app (no queda en segundo plano).
+- **Editor Markdown** con lengüetas para todas las notas, título editable y vista previa.
+- **Pegado inteligente**: convierte automáticamente a Markdown el texto con formato copiado de Word, Pages, navegadores u otras apps (HTML/RTF).
+- **Exportación a `.md`** de la nota actual.
+- **Guardado instantáneo** en cada cambio y actualización de los widgets.
+- **Manual de usuario integrado** en la app (Ayuda → Manual de usuario, botón **?**) y en este repositorio.
+- **Todo local**: sin cuentas, sin telemetría y sin sincronización con la nube.
+- **Código abierto** bajo licencia GNU GPL v3.0.
+
+## Requerimientos
+
+- **macOS 26 o superior** (desarrollado y probado en macOS 27).
+- **Mac con Apple Silicon (arm64)**.
+- Para **usar la app ya compilada**: descargar `ApuntesMD-1.0.0.dmg` desde [Releases](https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.0) y arrastrar `ApuntesMD.app` a Aplicaciones (la app tiene firma ad-hoc y no está notarizada; la primera vez se abre con clic derecho → Abrir).
+- Para **compilar desde el código fuente**: Xcode con SDK de macOS 26 o superior (probado con Xcode 27.3) y XcodeGen (probado con 2.49.1), más permisos de escritura en el proyecto y en `/Applications`.
+
+---
+
 # ApuntesMD — Manual del usuario
 
 **Versión:** 1.0.0  
