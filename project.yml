@@ -14,8 +14,8 @@ settings:
     DEVELOPMENT_TEAM: ""
     ENABLE_HARDENED_RUNTIME: NO
     ENABLE_APP_SANDBOX: NO
-    MARKETING_VERSION: "1.0.1"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "1.0.2"
+    CURRENT_PROJECT_VERSION: "3"
     COMBINE_HIDPI_IMAGES: YES
 targets:
   ApuntesMD:
@@ -33,8 +33,8 @@ targets:
       properties:
         CFBundleDisplayName: ApuntesMD
         CFBundleName: ApuntesMD
-        CFBundleShortVersionString: "1.0.1"
-        CFBundleVersion: "2"
+        CFBundleShortVersionString: "1.0.2"
+        CFBundleVersion: "3"
         LSApplicationCategoryType: public.app-category.productivity
         LSMinimumSystemVersion: "26.0"
         CFBundleURLTypes:
@@ -63,8 +63,8 @@ targets:
       properties:
         CFBundleDisplayName: ApuntesMD
         CFBundleName: ApuntesMDWidget
-        CFBundleShortVersionString: "1.0.1"
-        CFBundleVersion: "2"
+        CFBundleShortVersionString: "1.0.2"
+        CFBundleVersion: "3"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:

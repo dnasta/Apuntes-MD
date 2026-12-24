@@ -283,7 +283,7 @@ struct EditorView: View {
     private func applyColor(_ raw: String) {
         guard let hex = ColorMarkdown.normalizedHex(raw) else { return }
         hexColor = hex
-        editorBridge.wrapSelection(prefix: "<!--color:\(hex)-->", suffix: "<!--/color-->")
+        editorBridge.applyColor(hex)
     }
 
     // MARK: - Contenido

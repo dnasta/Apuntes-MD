@@ -144,8 +144,8 @@ macOS 26+ · Apple Silicon (arm64) · Xcode 27.3 (o SDK macOS 26+) · XcodeGen �
 ### 3.2 Instalar desde el DMG (sin compilar)
 
 1. Descargá el instalador desde la página de releases:
-   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.1** → archivo **`ApuntesMD-1.0.1.dmg`**.
-2. Hacé doble clic en `ApuntesMD-1.0.1.dmg` para montarlo. Se abre una ventana con:
+   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.2** → archivo **`ApuntesMD-1.0.2.dmg`**.
+2. Hacé doble clic en `ApuntesMD-1.0.2.dmg` para montarlo. Se abre una ventana con:
    - **`ApuntesMD.app`** (la aplicación).
    - Un acceso directo a **`/Applications`**.
    - **`MANUAL_DE_USUARIO.md`** (este manual) y **`LICENSE`**.
@@ -221,7 +221,7 @@ Otros scripts útiles:
 ```bash
 ./scripts/build.sh   # solo compila y deja la app en build/ApuntesMD.app
 ./scripts/run.sh     # abre /Applications/ApuntesMD.app (si no está, la instala)
-./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.1.dmg
+./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.2.dmg
 ```
 
 ### 3.6 Primera apertura
@@ -512,6 +512,7 @@ Detalles:
 - La selección puede abarcar varias líneas: el color se mantiene entre líneas hasta el cierre `<!--/color-->`.
 - Las marcas de color se ven como texto en el editor crudo (son comentarios HTML) pero se **ocultan y aplican color** en la vista previa y en el widget.
 - Los botones de estilo funcionan como envoltura simple: si el texto ya estaba envuelto en el mismo estilo, se agrega otra envoltura (podés deshacer con `⌘Z`).
+- En cambio, al aplicar un color sobre un texto que ya tiene color, **se reemplaza el color anterior** en lugar de anidar marcas nuevas. Si la selección es solo una parte de un texto coloreado, se divide el color original y solo se cambia la parte seleccionada.
 
 ### 7.6 Vista previa
 
@@ -977,7 +978,7 @@ pluginkit -m -p com.apple.widgetkit-extension | grep -i apuntesmd
 Debería aparecer algo como:
 
 ```
-com.dnasta.apuntesmd.widget(1.0.1)
+com.dnasta.apuntesmd.widget(1.0.2)
 ```
 
 4. Si no aparece, reinstalá con `./scripts/install.sh`.
@@ -1186,7 +1187,7 @@ ApuntesMD/
 │   ├── build.sh                         Genera proyecto y compila
 │   ├── install.sh                       Instala en /Applications y registra widget
 │   ├── run.sh                           Abre la app instalada
-│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.1.dmg (app + manual + licencia)
+│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.2.dmg (app + manual + licencia)
 │   └── make_icon.swift                  Generador del icono
 ├── ApuntesMD.xcodeproj                  Generado por XcodeGen
 └── build/ApuntesMD.app                  Copia compilada
@@ -1201,7 +1202,7 @@ ApuntesMD/
   - `apuntesmd://edit/<uuid>` → abrir una nota
   - `apuntesmd://new` → crear una nota nueva
 - **Deployment target:** macOS 26.0
-- **Versión:** 1.0.1 (build 1)
+- **Versión:** 1.0.2 (build 3)
 - **Firma:** ad-hoc (`CODE_SIGN_IDENTITY: "-"`)
 - **Sandbox:** app sin sandbox; extensión de widget con App Sandbox (requisito de WidgetKit)
 

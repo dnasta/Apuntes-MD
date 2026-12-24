@@ -33,6 +33,114 @@ final class MarkdownEditorBridge: ObservableObject {
         textView.window?.makeFirstResponder(textView)
         updateSelection(from: textView)
     }
+
+    private static let colorOpenPattern = try! NSRegularExpression(
+        pattern: "<!--\\s*color\\s*:\\s*#[0-9A-Fa-f]{3,8}\\s*-->",
+        options: [.caseInsensitive]
+    )
+    private static let colorClosePattern = try! NSRegularExpression(
+        pattern: "<!--\\s*/color\\s*-->",
+        options: [.caseInsensitive]
+    )
+
+    /// Aplica el colorizador extendido reemplazando el color anterior si el texto
+    /// seleccionado ya estaba coloreado, en lugar de anidar nuevas marcas.
+    func applyColor(_ rawHex: String) {
+        guard let textView, let hex = ColorMarkdown.normalizedHex(rawHex) else { return }
+        let range = textView.selectedRange()
+        guard range.length > 0 else { return }
+        let source = textView.string as NSString
+        guard NSMaxRange(range) <= source.length else { return }
+
+        let newOpen = "<!--color:\(hex)-->"
+        let closeTag = "<!--/color-->"
+        let selected = source.substring(with: range)
+
+        // Caso A: la selección incluye toda la envoltura <!--color:...-->…<!--/color-->
+        if let match = Self.colorOpenPattern.firstMatch(in: selected, options: [], range: NSRange(location: 0, length: (selected as NSString).length)),
+           match.range.location == 0,
+           let closeMatch = Self.colorClosePattern.matches(in: selected, options: [], range: NSRange(location: 0, length: (selected as NSString).length)).last,
+           NSMaxRange(closeMatch.range) == (selected as NSString).length {
+            let inner = (selected as NSString).substring(with: NSRange(location: NSMaxRange(match.range), length: closeMatch.range.location - NSMaxRange(match.range)))
+            let replacement = newOpen + inner + closeTag
+            replace(range: range, with: replacement, selectingInnerLength: (inner as NSString).length, prefixLength: (newOpen as NSString).length)
+            return
+        }
+
+        // Caso B: la selección es el contenido exacto de un color (marcas inmediatamente antes y después).
+        let prefix = source.substring(to: range.location) as NSString
+        let suffix = source.substring(from: NSMaxRange(range)) as NSString
+        let prefixRange = NSRange(location: 0, length: prefix.length)
+        let suffixRange = NSRange(location: 0, length: suffix.length)
+
+        let lastOpen = Self.colorOpenPattern.matches(in: prefix as String, options: [], range: prefixRange).last
+        let lastCloseBefore = Self.colorClosePattern.matches(in: prefix as String, options: [], range: prefixRange).last
+        let firstCloseAfter = Self.colorClosePattern.firstMatch(in: suffix as String, options: [], range: suffixRange)
+        let firstOpenAfter = Self.colorOpenPattern.firstMatch(in: suffix as String, options: [], range: suffixRange)
+
+        if let open = lastOpen,
+           NSMaxRange(open.range) == prefix.length,
+           let close = firstCloseAfter,
+           close.range.location == 0 {
+            let oldOpenLength = open.range.length
+            let openRange = NSRange(location: open.range.location, length: oldOpenLength)
+            guard textView.shouldChangeText(in: openRange, replacementString: newOpen) else { return }
+            textView.replaceCharacters(in: openRange, with: newOpen)
+            textView.didChangeText()
+            let delta = (newOpen as NSString).length - oldOpenLength
+            let newRange = NSRange(location: range.location + delta, length: range.length)
+            textView.setSelectedRange(newRange)
+            textView.window?.makeFirstResponder(textView)
+            updateSelection(from: textView)
+            return
+        }
+
+        // Caso C: selección parcial dentro de un color existente → dividir el color anterior.
+        if let open = lastOpen,
+           NSMaxRange(open.range) <= range.location,
+           (lastCloseBefore.map { NSMaxRange($0.range) } ?? 0) <= open.range.location,
+           let close = firstCloseAfter,
+           firstOpenAfter.map({ $0.range.location }) ?? Int.max >= NSMaxRange(close.range) {
+            let oldOpen = prefix.substring(with: open.range)
+            let oldClose = suffix.substring(with: close.range)
+            let before = prefix.substring(with: NSRange(location: NSMaxRange(open.range), length: range.location - NSMaxRange(open.range)))
+            let insideAfter = suffix.substring(with: NSRange(location: 0, length: close.range.location))
+
+            let beforePart = before.isEmpty ? "" : oldOpen + before + oldClose
+            let afterPart = insideAfter.isEmpty ? "" : oldOpen + insideAfter + oldClose
+            let replacement = beforePart + newOpen + selected + closeTag + afterPart
+
+            let globalStart = open.range.location
+            let globalEnd = NSMaxRange(range) + NSMaxRange(close.range)
+            let globalRange = NSRange(location: globalStart, length: globalEnd - globalStart)
+            let newSelection = NSRange(
+                location: globalStart + (beforePart as NSString).length + (newOpen as NSString).length,
+                length: (selected as NSString).length
+            )
+
+            guard textView.shouldChangeText(in: globalRange, replacementString: replacement) else { return }
+            textView.replaceCharacters(in: globalRange, with: replacement)
+            textView.didChangeText()
+            textView.setSelectedRange(newSelection)
+            textView.window?.makeFirstResponder(textView)
+            updateSelection(from: textView)
+            return
+        }
+
+        // Caso D: texto sin color: envolver normal.
+        wrapSelection(prefix: newOpen, suffix: closeTag)
+    }
+
+    private func replace(range: NSRange, with replacement: String, selectingInnerLength innerLength: Int, prefixLength: Int) {
+        guard let textView else { return }
+        guard textView.shouldChangeText(in: range, replacementString: replacement) else { return }
+        textView.replaceCharacters(in: range, with: replacement)
+        textView.didChangeText()
+        let newRange = NSRange(location: range.location + prefixLength, length: innerLength)
+        textView.setSelectedRange(newRange)
+        textView.window?.makeFirstResponder(textView)
+        updateSelection(from: textView)
+    }
 }
 
 struct MarkdownTextView: NSViewRepresentable {
