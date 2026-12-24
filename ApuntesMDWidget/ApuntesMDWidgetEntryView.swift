@@ -1,0 +1,319 @@
+import WidgetKit
+import SwiftUI
+
+struct ApuntesMDWidgetEntryView: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: NoteEntry
+
+    private var deepLink: URL {
+        if let raw = entry.noteID, let uuid = UUID(uuidString: raw) {
+            return SharedNoteStorage.deepLink(for: uuid)
+        }
+        return SharedNoteStorage.newNoteLink()
+    }
+
+    var body: some View {
+        Group {
+            if entry.isUnassigned {
+                unassignedContent
+            } else if entry.hasNote {
+                noteContent
+            } else {
+                emptyContent
+            }
+        }
+        .widgetURL(deepLink)
+        .containerBackground(for: .widget) {
+            WidgetGradientBackground()
+        }
+    }
+
+    private var unassignedContent: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 5) {
+                Image(systemName: "note.text")
+                    .font(.system(size: 9.5, weight: .semibold))
+                Text("Sin nota asignada")
+                    .font(.system(size: 10.5, weight: .semibold))
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(.black.opacity(0.5))
+
+            Spacer(minLength: 0)
+
+            Image(systemName: "hand.tap")
+                .font(.system(size: family == .systemSmall ? 15 : 18, weight: .medium))
+                .foregroundStyle(.black.opacity(0.4))
+            Text("Elegí esta nota")
+                .font(.system(size: family == .systemSmall ? 12.5 : 14, weight: .semibold))
+                .foregroundStyle(.black.opacity(0.82))
+            Text("Clic derecho en el widget → Editar widget → Nota.")
+                .font(.system(size: family == .systemSmall ? 10.5 : 12))
+                .foregroundStyle(.black.opacity(0.55))
+                .fixedSize(horizontal: false, vertical: true)
+            Text("O hacé clic acá para crear una nota nueva.")
+                .font(.system(size: family == .systemSmall ? 10.5 : 12))
+                .foregroundStyle(.black.opacity(0.45))
+                .fixedSize(horizontal: false, vertical: true)
+
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, family == .systemSmall ? 13 : 16)
+        .padding(.vertical, family == .systemSmall ? 12 : 14)
+    }
+
+    private var noteContent: some View {
+        VStack(alignment: .leading, spacing: family == .systemSmall ? 5 : 7) {
+            HStack(spacing: 5) {
+                Image(systemName: "note.text")
+                    .font(.system(size: 9.5, weight: .semibold))
+                Text(entry.title)
+                    .font(.system(size: 10.5, weight: .semibold))
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(.black.opacity(0.5))
+
+            if entry.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                VStack(alignment: .leading, spacing: 5) {
+                    Image(systemName: "pencil.line")
+                        .font(.system(size: 16, weight: .medium))
+                        .foregroundStyle(.black.opacity(0.42))
+                    Text("Hacé clic para escribir…")
+                        .font(.system(size: 12.5))
+                        .foregroundStyle(.black.opacity(0.55))
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            } else {
+                WidgetMarkdownView(markdown: entry.content, family: family)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .clipped()
+            }
+        }
+        .padding(.horizontal, family == .systemSmall ? 13 : 16)
+        .padding(.vertical, family == .systemSmall ? 12 : 14)
+    }
+
+    private var emptyContent: some View {
+        VStack(spacing: 8) {
+            Image(systemName: "note.text")
+                .font(.system(size: 24, weight: .medium))
+                .foregroundStyle(.black.opacity(0.45))
+            Text("No hay notas")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(.black.opacity(0.82))
+            Text("Hacé clic para crear una")
+                .font(.system(size: 11.5))
+                .foregroundStyle(.black.opacity(0.5))
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(14)
+    }
+}
+
+struct WidgetGradientBackground: View {
+    var body: some View {
+        Color.white
+    }
+}
+
+struct WidgetMarkdownView: View {
+    let markdown: String
+    let family: WidgetFamily
+
+    private enum BlockKind {
+        case heading(Int, String)
+        case paragraph(String)
+        case bullet(String)
+        case ordered(String, String)
+        case quote(String)
+        case code(String)
+        case rule
+    }
+
+    private var scale: CGFloat {
+        family == .systemSmall ? 0.86 : 1.0
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: family == .systemSmall ? 2.5 : 4) {
+            ForEach(Array(blocks.prefix(18).enumerated()), id: \.offset) { _, block in
+                blockView(block)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func blockView(_ kind: BlockKind) -> some View {
+        switch kind {
+        case .heading(let level, let text):
+            Text(inline(text))
+                .font(.system(size: headingSize(level) * scale, weight: level <= 2 ? .bold : .semibold))
+                .foregroundStyle(Color.black.opacity(0.86))
+                .lineLimit(level == 1 ? 2 : 1)
+
+        case .paragraph(let text):
+            Text(inline(text))
+                .font(.system(size: 13 * scale))
+                .foregroundStyle(Color.black.opacity(0.80))
+                .lineSpacing(1.5)
+
+        case .bullet(let text):
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text("•").foregroundStyle(Color.black.opacity(0.4))
+                Text(inline(text)).foregroundStyle(Color.black.opacity(0.80))
+            }
+            .font(.system(size: 13 * scale))
+
+        case .ordered(let number, let text):
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text("\(number).").foregroundStyle(Color.black.opacity(0.4))
+                Text(inline(text)).foregroundStyle(Color.black.opacity(0.80))
+            }
+            .font(.system(size: 13 * scale))
+
+        case .quote(let text):
+            HStack(alignment: .top, spacing: 5) {
+                RoundedRectangle(cornerRadius: 1)
+                    .fill(Color.black.opacity(0.18))
+                    .frame(width: 2)
+                Text(inline(text))
+                    .italic()
+                    .font(.system(size: 13 * scale))
+                    .foregroundStyle(Color.black.opacity(0.68))
+            }
+
+        case .code(let text):
+            Text(text)
+                .font(.system(size: 11.5 * scale, design: .monospaced))
+                .foregroundStyle(Color.black.opacity(0.78))
+                .padding(6)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.black.opacity(0.05), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                .lineLimit(6)
+
+        case .rule:
+            Rectangle()
+                .fill(Color.black.opacity(0.10))
+                .frame(height: 1)
+                .padding(.vertical, 2)
+        }
+    }
+
+    private func headingSize(_ level: Int) -> CGFloat {
+        switch level {
+        case 1: return 18
+        case 2: return 15.5
+        case 3: return 13.5
+        default: return 12.5
+        }
+    }
+
+    private func inline(_ text: String) -> AttributedString {
+        let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        return (try? AttributedString(markdown: text, options: options)) ?? AttributedString(text)
+    }
+
+    private var blocks: [BlockKind] {
+        parseBlocks(markdown)
+    }
+
+    private func parseBlocks(_ source: String) -> [BlockKind] {
+        var result: [BlockKind] = []
+        let lines = source.replacingOccurrences(of: "\r\n", with: "\n").components(separatedBy: "\n")
+        var paragraph: [String] = []
+        var index = 0
+
+        func flushParagraph() {
+            guard !paragraph.isEmpty else { return }
+            result.append(.paragraph(paragraph.joined(separator: " ")))
+            paragraph.removeAll()
+        }
+
+        while index < lines.count {
+            let trimmed = lines[index].trimmingCharacters(in: .whitespaces)
+
+            if trimmed.hasPrefix("```") {
+                flushParagraph()
+                var codeLines: [String] = []
+                index += 1
+                while index < lines.count && !lines[index].trimmingCharacters(in: .whitespaces).hasPrefix("```") {
+                    codeLines.append(lines[index])
+                    index += 1
+                }
+                index += 1
+                if !codeLines.isEmpty {
+                    result.append(.code(codeLines.joined(separator: "\n")))
+                }
+                continue
+            }
+
+            if trimmed.isEmpty {
+                flushParagraph()
+                index += 1
+                continue
+            }
+
+            if let heading = parseHeading(trimmed) {
+                flushParagraph()
+                result.append(.heading(heading.0, heading.1))
+                index += 1
+                continue
+            }
+
+            if trimmed == "---" || trimmed == "***" || trimmed == "___" {
+                flushParagraph()
+                result.append(.rule)
+                index += 1
+                continue
+            }
+
+            if trimmed.hasPrefix("- ") || trimmed.hasPrefix("* ") || trimmed.hasPrefix("+ ") {
+                flushParagraph()
+                result.append(.bullet(String(trimmed.dropFirst(2))))
+                index += 1
+                continue
+            }
+
+            if trimmed.hasPrefix("> ") {
+                flushParagraph()
+                result.append(.quote(String(trimmed.dropFirst(2))))
+                index += 1
+                continue
+            }
+
+            if let ordered = parseOrdered(trimmed) {
+                flushParagraph()
+                result.append(.ordered(ordered.0, ordered.1))
+                index += 1
+                continue
+            }
+
+            paragraph.append(trimmed)
+            index += 1
+        }
+
+        flushParagraph()
+        return result
+    }
+
+    private func parseHeading(_ line: String) -> (Int, String)? {
+        var count = 0
+        for character in line {
+            if character == "#" { count += 1 } else { break }
+        }
+        guard count >= 1, count <= 6 else { return nil }
+        let rest = line.dropFirst(count)
+        guard rest.hasPrefix(" ") else { return nil }
+        return (count, rest.dropFirst().trimmingCharacters(in: .whitespaces))
+    }
+
+    private func parseOrdered(_ line: String) -> (String, String)? {
+        let digits = line.prefix { $0.isNumber }
+        guard !digits.isEmpty else { return nil }
+        let rest = line.dropFirst(digits.count)
+        guard rest.hasPrefix(". ") || rest.hasPrefix(") ") else { return nil }
+        return (String(digits), String(rest.dropFirst(2)))
+    }
+}

@@ -1,0 +1,268 @@
+import SwiftUI
+
+struct EditorView: View {
+    @EnvironmentObject private var store: NoteStore
+    @State private var showPreview = false
+    @State private var showDeleteConfirmation = false
+    @FocusState private var titleFocused: Bool
+
+    private let ink = Color.black.opacity(0.86)
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            tabBar
+            separator
+            content
+            separator
+            footer
+        }
+        .frame(minWidth: 440, minHeight: 440)
+        .background(EditorBackground())
+        .preferredColorScheme(.light)
+        .background(EditorWindowConfigurator())
+        .confirmationDialog(
+            "¿Eliminar esta nota?",
+            isPresented: $showDeleteConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Eliminar", role: .destructive) {
+                store.deleteSelectedNote()
+                showPreview = false
+            }
+            Button("Cancelar", role: .cancel) {}
+        } message: {
+            Text("Los widgets que mostraban esta nota van a mostrar el aviso para elegir otra.")
+        }
+    }
+
+    // MARK: - Cabecera
+
+    private var header: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "note.text")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.black.opacity(0.42))
+
+            TextField(
+                "Título de la nota",
+                text: Binding(
+                    get: { store.selectedTitle },
+                    set: { store.renameSelected(title: $0) }
+                )
+            )
+            .textFieldStyle(.plain)
+            .font(.system(size: 18, weight: .semibold))
+            .foregroundStyle(ink)
+            .focused($titleFocused)
+
+            Button {
+                showDeleteConfirmation = true
+            } label: {
+                Image(systemName: "trash")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.black.opacity(store.notes.count > 1 ? 0.55 : 0.18))
+                    .frame(width: 26, height: 26)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(store.notes.count <= 1)
+            .help("Eliminar la nota actual")
+        }
+        .padding(.horizontal, 18)
+        .padding(.top, 36)
+        .padding(.bottom, 8)
+    }
+
+    // MARK: - Lengüetas
+
+    private var tabBar: some View {
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 4) {
+                    ForEach(store.notes) { note in
+                        tabItem(note)
+                            .id(note.id)
+                    }
+
+                    Button {
+                        store.addNote()
+                        showPreview = false
+                        titleFocused = false
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.system(size: 10.5, weight: .bold))
+                            .foregroundStyle(.black.opacity(0.65))
+                            .frame(width: 24, height: 24)
+                            .background(Color.black.opacity(0.05), in: Circle())
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .help("Nueva nota (⌘N)")
+                    .padding(.leading, 2)
+                }
+                .padding(.horizontal, 18)
+                .padding(.bottom, 10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .scrollIndicators(.hidden)
+            .onChange(of: store.selectedID) { _, newValue in
+                guard let newValue else { return }
+                withAnimation(.easeOut(duration: 0.18)) {
+                    proxy.scrollTo(newValue, anchor: .center)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func tabItem(_ note: Note) -> some View {
+        let isSelected = note.id == store.selectedID
+
+        Button {
+            store.selectNote(note.id)
+        } label: {
+            Text(note.displayTitle)
+                .font(.system(size: 12.5, weight: isSelected ? .semibold : .regular))
+                .foregroundStyle(.black.opacity(isSelected ? 0.86 : 0.52))
+                .lineLimit(1)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(isSelected ? Color.black.opacity(0.08) : Color.clear)
+                )
+                .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .simultaneousGesture(
+            TapGesture(count: 2).onEnded {
+                store.selectNote(note.id)
+                titleFocused = true
+            }
+        )
+        .contextMenu {
+            Button("Renombrar") {
+                store.selectNote(note.id)
+                titleFocused = true
+            }
+        }
+        .help("Doble clic para renombrar en el campo de título")
+    }
+
+    // MARK: - Contenido
+
+    @ViewBuilder
+    private var content: some View {
+        if let note = store.selectedNote {
+            if showPreview {
+                MarkdownPreview(markdown: note.content)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            } else {
+                ZStack(alignment: .topLeading) {
+                    MarkdownTextView(
+                        text: Binding(
+                            get: { store.content(for: note.id) },
+                            set: { store.updateContent($0, for: note.id) }
+                        ),
+                        noteID: note.id
+                    )
+                    if note.content.isEmpty {
+                        Text("Escribí en Markdown…")
+                            .font(.system(size: 13.5, design: .monospaced))
+                            .foregroundStyle(.black.opacity(0.28))
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 14)
+                            .allowsHitTesting(false)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            }
+        } else {
+            Spacer()
+        }
+    }
+
+    // MARK: - Pie
+
+    private var footer: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 10.5))
+                .foregroundStyle(Color.green.opacity(0.85))
+            Text("Guardado")
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(.black.opacity(0.5))
+
+            Text("· \(store.notes.count) \(store.notes.count == 1 ? "nota" : "notas")")
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(.black.opacity(0.32))
+
+            Spacer()
+
+            Text(statsText)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(.black.opacity(0.36))
+
+            Button {
+                store.exportSelectedNote()
+            } label: {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.black.opacity(0.58))
+                    .frame(width: 28, height: 24)
+                    .background(Color.black.opacity(0.05), in: Capsule())
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .help("Exportar como .md (⌘E)")
+            .padding(.leading, 4)
+
+            modeToggle
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 9)
+    }
+
+    private var modeToggle: some View {
+        HStack(spacing: 2) {
+            modeButton(icon: "pencil", active: !showPreview, help: "Editar Markdown") {
+                showPreview = false
+            }
+            modeButton(icon: "eye", active: showPreview, help: "Vista previa") {
+                showPreview = true
+            }
+        }
+        .padding(2)
+        .background(Color.black.opacity(0.06), in: Capsule())
+    }
+
+    private func modeButton(icon: String, active: Bool, help: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.system(size: 10.5, weight: .semibold))
+                .foregroundStyle(.black.opacity(active ? 0.82 : 0.38))
+                .frame(width: 26, height: 20)
+                .background(active ? Color.black.opacity(0.10) : Color.clear, in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .help(help)
+    }
+
+    private var statsText: String {
+        guard let note = store.selectedNote else { return "" }
+        let text = note.content
+        let words = text.split { $0.isWhitespace || $0.isNewline }.count
+        let characters = text.count
+        let wordLabel = words == 1 ? "palabra" : "palabras"
+        let charLabel = characters == 1 ? "carácter" : "caracteres"
+        return "\(words) \(wordLabel) · \(characters) \(charLabel)"
+    }
+
+    private var separator: some View {
+        Rectangle()
+            .fill(Color.black.opacity(0.08))
+            .frame(height: 1)
+    }
+}

@@ -1,0 +1,532 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		056C6A00988C79446AD8AC61 /* ApuntesMDWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B13493932D3610F42EB6113D /* ApuntesMDWidget.swift */; };
+		065906A2D7EE1D20E20580A2 /* ApuntesMDWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE005538C8761F9D245A44A5 /* ApuntesMDWidgetBundle.swift */; };
+		0B07ED41C59CC0098448292D /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80F5ACBAC3718CE703A5B806 /* Note.swift */; };
+		1CE96E435C991024532C68A8 /* NoteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB50E4CB45FD18CAA000A605 /* NoteStore.swift */; };
+		348E481A904AA5DF091033C3 /* NoteWidgetConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF2D297932CB31053991842 /* NoteWidgetConfiguration.swift */; };
+		3C8D586CBAEDC7F43A04228B /* SharedNoteStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A083252865DD50A13C16448 /* SharedNoteStorage.swift */; };
+		4BD208C789517193F0001410 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80F5ACBAC3718CE703A5B806 /* Note.swift */; };
+		4F95EB5E2A28C093BA6181CE /* SharedNoteStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A083252865DD50A13C16448 /* SharedNoteStorage.swift */; };
+		536DB35500CFD20586BFC9BA /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4529FC100C1DC95AF5D1700D /* EditorView.swift */; };
+		5371A428368A7DE2573E5211 /* RichTextToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A5E2EE6FD33E1AD0D44E278 /* RichTextToMarkdown.swift */; };
+		5974C9787C8FC111CCD80019 /* MarkdownTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1680FB577AFFB22EA5E128F0 /* MarkdownTextView.swift */; };
+		5D9740D3300DDDE3B38970E5 /* HTMLToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30D86D9EAAB783B33318B08B /* HTMLToMarkdown.swift */; };
+		6C67B93CEBCC0F2A412E9255 /* MarkdownPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7754B1CC9BE3F794CBB5E98 /* MarkdownPreview.swift */; };
+		6E179F6F3C5DA9BE0B14D9A4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A3516F1929F8D0A434602AE /* Assets.xcassets */; };
+		83CB58E57B02D5D424FCC558 /* ApuntesMDWidgetEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F117623A27E3FFA08B1AD3D /* ApuntesMDWidgetEntryView.swift */; };
+		8C272481C9744D3A712BCA5F /* EditorWindowSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56CA83CACAC47AC9E268C09D /* EditorWindowSupport.swift */; };
+		8E5357EC21A5323652A5A36E /* AttributedToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1584F369152C442DCA6E35 /* AttributedToMarkdown.swift */; };
+		BC54F0C32B5084807972CC8E /* RichTextToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A5E2EE6FD33E1AD0D44E278 /* RichTextToMarkdown.swift */; };
+		D5AADD21FAD047BAB2597644 /* HTMLToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30D86D9EAAB783B33318B08B /* HTMLToMarkdown.swift */; };
+		D682C81D2A10CB59A96668DD /* ApuntesMDWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 27287E7B8B2D09B63DAE41E8 /* ApuntesMDWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E0D290AC5760F21334CE4984 /* AttributedToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1584F369152C442DCA6E35 /* AttributedToMarkdown.swift */; };
+		EDA514F3D06CC0D0DC7F5FAD /* ApuntesMDApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F224ABFAFB2BFDEC4936FF3C /* ApuntesMDApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6EE99EF69142BBE627555ED4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4548E1059600F1E878F30CD3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 77D780FCC7D070380EE2CCFE;
+			remoteInfo = ApuntesMDWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7FD0919DB4E4BB3CE92A170C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D682C81D2A10CB59A96668DD /* ApuntesMDWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0F117623A27E3FFA08B1AD3D /* ApuntesMDWidgetEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApuntesMDWidgetEntryView.swift; sourceTree = "<group>"; };
+		1680FB577AFFB22EA5E128F0 /* MarkdownTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownTextView.swift; sourceTree = "<group>"; };
+		27287E7B8B2D09B63DAE41E8 /* ApuntesMDWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ApuntesMDWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		30D86D9EAAB783B33318B08B /* HTMLToMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLToMarkdown.swift; sourceTree = "<group>"; };
+		3A5E2EE6FD33E1AD0D44E278 /* RichTextToMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RichTextToMarkdown.swift; sourceTree = "<group>"; };
+		4529FC100C1DC95AF5D1700D /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
+		56CA83CACAC47AC9E268C09D /* EditorWindowSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorWindowSupport.swift; sourceTree = "<group>"; };
+		5A3516F1929F8D0A434602AE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6EF2D297932CB31053991842 /* NoteWidgetConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteWidgetConfiguration.swift; sourceTree = "<group>"; };
+		7A083252865DD50A13C16448 /* SharedNoteStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedNoteStorage.swift; sourceTree = "<group>"; };
+		7A1584F369152C442DCA6E35 /* AttributedToMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributedToMarkdown.swift; sourceTree = "<group>"; };
+		80F5ACBAC3718CE703A5B806 /* Note.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Note.swift; sourceTree = "<group>"; };
+		B13493932D3610F42EB6113D /* ApuntesMDWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApuntesMDWidget.swift; sourceTree = "<group>"; };
+		D7754B1CC9BE3F794CBB5E98 /* MarkdownPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownPreview.swift; sourceTree = "<group>"; };
+		DB50E4CB45FD18CAA000A605 /* NoteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteStore.swift; sourceTree = "<group>"; };
+		DE005538C8761F9D245A44A5 /* ApuntesMDWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApuntesMDWidgetBundle.swift; sourceTree = "<group>"; };
+		EF5D61BA85A63A12A93F198C /* ApuntesMD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ApuntesMD.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F224ABFAFB2BFDEC4936FF3C /* ApuntesMDApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApuntesMDApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1DA2356063C9CA872C001B74 = {
+			isa = PBXGroup;
+			children = (
+				A24EAF4407AC4A83161828A4 /* ApuntesMD */,
+				316D36478CF2C1DEDE39060A /* ApuntesMDWidget */,
+				37F04CA7C041E1DAB36C4E19 /* Shared */,
+				258144E9F1023C6D770D146F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		258144E9F1023C6D770D146F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EF5D61BA85A63A12A93F198C /* ApuntesMD.app */,
+				27287E7B8B2D09B63DAE41E8 /* ApuntesMDWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		275A0C6A28C9932CF8058639 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DB50E4CB45FD18CAA000A605 /* NoteStore.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		316D36478CF2C1DEDE39060A /* ApuntesMDWidget */ = {
+			isa = PBXGroup;
+			children = (
+				B13493932D3610F42EB6113D /* ApuntesMDWidget.swift */,
+				DE005538C8761F9D245A44A5 /* ApuntesMDWidgetBundle.swift */,
+				0F117623A27E3FFA08B1AD3D /* ApuntesMDWidgetEntryView.swift */,
+				6EF2D297932CB31053991842 /* NoteWidgetConfiguration.swift */,
+			);
+			path = ApuntesMDWidget;
+			sourceTree = "<group>";
+		};
+		37F04CA7C041E1DAB36C4E19 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				7A1584F369152C442DCA6E35 /* AttributedToMarkdown.swift */,
+				30D86D9EAAB783B33318B08B /* HTMLToMarkdown.swift */,
+				80F5ACBAC3718CE703A5B806 /* Note.swift */,
+				3A5E2EE6FD33E1AD0D44E278 /* RichTextToMarkdown.swift */,
+				7A083252865DD50A13C16448 /* SharedNoteStorage.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A24EAF4407AC4A83161828A4 /* ApuntesMD */ = {
+			isa = PBXGroup;
+			children = (
+				5A3516F1929F8D0A434602AE /* Assets.xcassets */,
+				F58A4582B73B8190D9847EA0 /* App */,
+				275A0C6A28C9932CF8058639 /* Models */,
+				E667CF1FE4BD6245D262F74F /* Views */,
+			);
+			path = ApuntesMD;
+			sourceTree = "<group>";
+		};
+		E667CF1FE4BD6245D262F74F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4529FC100C1DC95AF5D1700D /* EditorView.swift */,
+				56CA83CACAC47AC9E268C09D /* EditorWindowSupport.swift */,
+				D7754B1CC9BE3F794CBB5E98 /* MarkdownPreview.swift */,
+				1680FB577AFFB22EA5E128F0 /* MarkdownTextView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F58A4582B73B8190D9847EA0 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F224ABFAFB2BFDEC4936FF3C /* ApuntesMDApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		77D780FCC7D070380EE2CCFE /* ApuntesMDWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07AE5A9671B3EA221AF98964 /* Build configuration list for PBXNativeTarget "ApuntesMDWidget" */;
+			buildPhases = (
+				F72986E711F8595F88BCBA72 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ApuntesMDWidget;
+			packageProductDependencies = (
+			);
+			productName = ApuntesMDWidget;
+			productReference = 27287E7B8B2D09B63DAE41E8 /* ApuntesMDWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		7C66BB20988EBF0D1B472506 /* ApuntesMD */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 18BE30AA36C872E1D89BA477 /* Build configuration list for PBXNativeTarget "ApuntesMD" */;
+			buildPhases = (
+				477714465A6CA24E5A299DCB /* Sources */,
+				0F13FA2D627569A7EF691101 /* Resources */,
+				7FD0919DB4E4BB3CE92A170C /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D7946B122D2BF5E7906412B1 /* PBXTargetDependency */,
+			);
+			name = ApuntesMD;
+			packageProductDependencies = (
+			);
+			productName = ApuntesMD;
+			productReference = EF5D61BA85A63A12A93F198C /* ApuntesMD.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4548E1059600F1E878F30CD3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					77D780FCC7D070380EE2CCFE = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					7C66BB20988EBF0D1B472506 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 3FE6699BF1AA1973949D0CB8 /* Build configuration list for PBXProject "ApuntesMD" */;
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				es,
+			);
+			mainGroup = 1DA2356063C9CA872C001B74;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 258144E9F1023C6D770D146F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7C66BB20988EBF0D1B472506 /* ApuntesMD */,
+				77D780FCC7D070380EE2CCFE /* ApuntesMDWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0F13FA2D627569A7EF691101 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E179F6F3C5DA9BE0B14D9A4 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		477714465A6CA24E5A299DCB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDA514F3D06CC0D0DC7F5FAD /* ApuntesMDApp.swift in Sources */,
+				E0D290AC5760F21334CE4984 /* AttributedToMarkdown.swift in Sources */,
+				536DB35500CFD20586BFC9BA /* EditorView.swift in Sources */,
+				8C272481C9744D3A712BCA5F /* EditorWindowSupport.swift in Sources */,
+				D5AADD21FAD047BAB2597644 /* HTMLToMarkdown.swift in Sources */,
+				6C67B93CEBCC0F2A412E9255 /* MarkdownPreview.swift in Sources */,
+				5974C9787C8FC111CCD80019 /* MarkdownTextView.swift in Sources */,
+				4BD208C789517193F0001410 /* Note.swift in Sources */,
+				1CE96E435C991024532C68A8 /* NoteStore.swift in Sources */,
+				BC54F0C32B5084807972CC8E /* RichTextToMarkdown.swift in Sources */,
+				4F95EB5E2A28C093BA6181CE /* SharedNoteStorage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F72986E711F8595F88BCBA72 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				056C6A00988C79446AD8AC61 /* ApuntesMDWidget.swift in Sources */,
+				065906A2D7EE1D20E20580A2 /* ApuntesMDWidgetBundle.swift in Sources */,
+				83CB58E57B02D5D424FCC558 /* ApuntesMDWidgetEntryView.swift in Sources */,
+				8E5357EC21A5323652A5A36E /* AttributedToMarkdown.swift in Sources */,
+				5D9740D3300DDDE3B38970E5 /* HTMLToMarkdown.swift in Sources */,
+				0B07ED41C59CC0098448292D /* Note.swift in Sources */,
+				348E481A904AA5DF091033C3 /* NoteWidgetConfiguration.swift in Sources */,
+				5371A428368A7DE2573E5211 /* RichTextToMarkdown.swift in Sources */,
+				3C8D586CBAEDC7F43A04228B /* SharedNoteStorage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D7946B122D2BF5E7906412B1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 77D780FCC7D070380EE2CCFE /* ApuntesMDWidget */;
+			targetProxy = 6EE99EF69142BBE627555ED4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		09FE9267C801984D5C956876 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = ApuntesMD/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dnasta.apuntesmd;
+				PRODUCT_NAME = ApuntesMD;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		645F04F68C350FD3796896B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ApuntesMDWidget/ApuntesMDWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = ApuntesMDWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dnasta.apuntesmd.widget;
+				PRODUCT_NAME = ApuntesMDWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		7FB6A55DE67C8585C11A0439 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A348880250035610879534AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ApuntesMDWidget/ApuntesMDWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = ApuntesMDWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dnasta.apuntesmd.widget;
+				PRODUCT_NAME = ApuntesMDWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		AB82BC91C0AC25D3757D85E8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = ApuntesMD/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dnasta.apuntesmd;
+				PRODUCT_NAME = ApuntesMD;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		D4079FB3E62F2EA954A1BEAB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		07AE5A9671B3EA221AF98964 /* Build configuration list for PBXNativeTarget "ApuntesMDWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A348880250035610879534AF /* Debug */,
+				645F04F68C350FD3796896B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		18BE30AA36C872E1D89BA477 /* Build configuration list for PBXNativeTarget "ApuntesMD" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				09FE9267C801984D5C956876 /* Debug */,
+				AB82BC91C0AC25D3757D85E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3FE6699BF1AA1973949D0CB8 /* Build configuration list for PBXProject "ApuntesMD" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7FB6A55DE67C8585C11A0439 /* Debug */,
+				D4079FB3E62F2EA954A1BEAB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4548E1059600F1E878F30CD3 /* Project object */;
+}
