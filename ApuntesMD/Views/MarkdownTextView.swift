@@ -1,9 +1,44 @@
 import AppKit
 import SwiftUI
 
+final class MarkdownEditorBridge: ObservableObject {
+    @Published var selectedRange: NSRange = NSRange(location: 0, length: 0)
+    weak var textView: NSTextView?
+
+    func updateSelection(from textView: NSTextView) {
+        let range = textView.selectedRange()
+        if selectedRange != range {
+            selectedRange = range
+        }
+    }
+
+    func wrapSelection(prefix: String, suffix: String) {
+        guard let textView else { return }
+        let range = textView.selectedRange()
+        guard range.length > 0 else { return }
+        let source = textView.string as NSString
+        guard NSMaxRange(range) <= source.length else { return }
+
+        let selected = source.substring(with: range)
+        let replacement = prefix + selected + suffix
+        guard textView.shouldChangeText(in: range, replacementString: replacement) else { return }
+        textView.replaceCharacters(in: range, with: replacement)
+        textView.didChangeText()
+
+        let innerRange = NSRange(
+            location: range.location + (prefix as NSString).length,
+            length: (selected as NSString).length
+        )
+        textView.setSelectedRange(innerRange)
+        textView.window?.makeFirstResponder(textView)
+        updateSelection(from: textView)
+    }
+}
+
 struct MarkdownTextView: NSViewRepresentable {
     @Binding var text: String
     var noteID: UUID
+    var bridge: MarkdownEditorBridge
 
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
@@ -42,12 +77,15 @@ struct MarkdownTextView: NSViewRepresentable {
 
         context.coordinator.textView = textView
         context.coordinator.noteID = noteID
+        bridge.textView = textView
+        bridge.updateSelection(from: textView)
         return scrollView
     }
 
     func updateNSView(_ scrollView: NSScrollView, context: Context) {
         context.coordinator.parent = self
         guard let textView = scrollView.documentView as? RichPasteTextView else { return }
+        bridge.textView = textView
 
         if context.coordinator.noteID != noteID {
             context.coordinator.noteID = noteID
@@ -56,12 +94,14 @@ struct MarkdownTextView: NSViewRepresentable {
             textView.setSelectedRange(NSRange(location: 0, length: 0))
             textView.scrollToBeginningOfDocument(nil)
             configureAppearance(textView)
+            bridge.updateSelection(from: textView)
         } else if textView.string != text && !textView.hasMarkedText() {
             let selection = textView.selectedRange()
             textView.string = text
             let length = (text as NSString).length
             let location = min(selection.location, length)
             textView.setSelectedRange(NSRange(location: location, length: 0))
+            bridge.updateSelection(from: textView)
         }
     }
 
@@ -106,6 +146,12 @@ struct MarkdownTextView: NSViewRepresentable {
             if parent.text != textView.string {
                 parent.text = textView.string
             }
+            parent.bridge.updateSelection(from: textView)
+        }
+
+        func textViewDidChangeSelection(_ notification: Notification) {
+            guard let textView = notification.object as? NSTextView else { return }
+            parent.bridge.updateSelection(from: textView)
         }
     }
 }

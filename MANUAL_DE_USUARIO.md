@@ -1,74 +1,7 @@
 # ApuntesMD — Manual del usuario
 
-**Versión:** 1.0.0  
-**Aplicación:** ApuntesMD  
-**Widget:** ApuntesMD (extensión WidgetKit)  
-**Sistema:** macOS 26 o superior (desarrollado y probado en macOS 27)  
-**Ubicación instalada:** `/Applications/ApuntesMD.app`  
-**Proyecto:** `/Volumes/Externo 1TB/Google Drive/dnasta/DSD/proyectos productos/widgets/ApuntesMD`
-
----
-
-## Instalación rápida y desbloqueo (empezar acá)
-
-### Instalar desde el DMG (sin compilar)
-
-1. Descargá el instalador desde la página de releases:
-   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.0** → archivo **`ApuntesMD-1.0.0.dmg`**.
-2. Hacé doble clic en `ApuntesMD-1.0.0.dmg` para montarlo. Se abre una ventana con:
-   - **`ApuntesMD.app`** (la aplicación).
-   - Un acceso directo a **`/Applications`**.
-   - **`MANUAL_DE_USUARIO.md`** (este manual) y **`LICENSE`**.
-3. Arrastrá **`ApuntesMD.app`** al acceso directo **Aplicaciones**.
-4. Expulsá el DMG.
-5. Abrí **Aplicaciones** y hacé **clic derecho sobre ApuntesMD → Abrir → Abrir**. La app está firmada localmente (ad-hoc) y no está notarizada por Apple, así que la primera vez macOS pide confirmación.
-6. Abrí la app una vez y cerrá el editor con el botón rojo (la app se cierra por completo, pero deja registrado el widget).
-
-### Desbloquear la app y el widget si macOS no los deja usar
-
-**Si al abrir la app aparece «No se puede abrir porque proviene de un desarrollador no identificado»:**
-
-- Probá primero **clic derecho sobre la app → Abrir → Abrir**.
-- Si no aparece la opción **Abrir**, andá a **Configuración del Sistema → Privacidad y seguridad**, bajá hasta la sección de seguridad y tocá **Abrir de todos modos**.
-- O por Terminal quitá la cuarentena de macOS:
-
-```bash
-sudo xattr -dr com.apple.quarantine "/Applications/ApuntesMD.app"
-open "/Applications/ApuntesMD.app"
-```
-
-**Si el widget no aparece en la galería o no se puede agregar:**
-
-1. Asegurate de que la app esté en `/Applications/ApuntesMD.app` y que la hayas abierto al menos una vez.
-2. Si venías de otra Mac, desbloqueá primero la app como se indicó arriba y volvé a abrirla.
-3. Registrá la extensión del widget manualmente si hace falta:
-
-```bash
-pluginkit -a "/Applications/ApuntesMD.app/Contents/PlugIns/ApuntesMDWidget.appex"
-pluginkit -m -p com.apple.widgetkit-extension | grep -i apuntesmd
-```
-
-4. Cerrá y volvé a abrir la galería de widgets: **clic derecho en el escritorio → Editar widgets → buscar ApuntesMD**.
-5. Si el widget ya estaba en el escritorio y quedó bloqueado, en blanco o sin responder, quitalo (clic derecho → Quitar widget) y volvé a agregarlo.
-6. Si el widget no se ve o se ve oscuro, revisá **Configuración del Sistema → Escritorio y Dock → Widgets → Atenuar widgets en el escritorio: Nunca** y **Apariencia → Estilo de íconos y widgets: Predeterminado**.
-
-> **Requisitos:** macOS 26 o superior en Mac con Apple Silicon (arm64). La app no está notarizada; el aviso de Gatekeeper es esperable y se resuelve una sola vez con los pasos anteriores.
-
-### Después de instalar
-
-- **Agregar el widget:** clic derecho en el escritorio → **Editar widgets** → buscar **ApuntesMD** → arrastrarlo al escritorio.
-- **Editar:** hacé clic en el widget y se abre el editor en esa nota.
-- **Manual dentro de la app:** menú **Ayuda → Manual de usuario** (también botón **?** en el pie del editor, y archivo `MANUAL_DE_USUARIO.md` incluido en el DMG y en los recursos de la app).
-
-### Instalar desde el código fuente (requiere compilar)
-
-Ver [3. Instalación y primera puesta en marcha](#3-instalación-y-primera-puesta-en-marcha): requiere Xcode, XcodeGen y ejecutar `./scripts/install.sh`.
-
----
-
 ## Índice
 
-- [Instalación rápida y desbloqueo](#instalación-rápida-y-desbloqueo-empezar-acá)
 1. [Qué es ApuntesMD](#1-qué-es-apuntesmd)
 2. [Conceptos clave](#2-conceptos-clave)
 3. [Instalación y primera puesta en marcha](#3-instalación-y-primera-puesta-en-marcha)
@@ -208,7 +141,50 @@ Ventana blanca y oscura en texto, sin barra de título visible (solo los botones
 macOS 26+ · Apple Silicon (arm64) · Xcode 27.3 (o SDK macOS 26+) · XcodeGen · permisos de escritura en el proyecto y en /Applications
 ```
 
-### 3.2 Instalación rápida (ya realizada)
+### 3.2 Instalar desde el DMG (sin compilar)
+
+1. Descargá el instalador desde la página de releases:
+   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.1** → archivo **`ApuntesMD-1.0.1.dmg`**.
+2. Hacé doble clic en `ApuntesMD-1.0.1.dmg` para montarlo. Se abre una ventana con:
+   - **`ApuntesMD.app`** (la aplicación).
+   - Un acceso directo a **`/Applications`**.
+   - **`MANUAL_DE_USUARIO.md`** (este manual) y **`LICENSE`**.
+3. Arrastrá **`ApuntesMD.app`** al acceso directo **Aplicaciones**.
+4. Expulsá el DMG.
+5. Abrí **Aplicaciones** y hacé **clic derecho sobre ApuntesMD → Abrir → Abrir**. La app está firmada localmente (ad-hoc) y no está notarizada por Apple, así que la primera vez macOS pide confirmación.
+6. Abrí la app una vez y cerrá el editor con el botón rojo (la app se cierra por completo, pero deja registrado el widget).
+
+### 3.3 Desbloquear la app y el widget si macOS no los deja usar
+
+**Si al abrir la app aparece «No se puede abrir porque proviene de un desarrollador no identificado»:**
+
+- Probá primero **clic derecho sobre la app → Abrir → Abrir**.
+- Si no aparece la opción **Abrir**, andá a **Configuración del Sistema → Privacidad y seguridad**, bajá hasta la sección de seguridad y tocá **Abrir de todos modos**.
+- O por Terminal quitá la cuarentena de macOS:
+
+```bash
+sudo xattr -dr com.apple.quarantine "/Applications/ApuntesMD.app"
+open "/Applications/ApuntesMD.app"
+```
+
+**Si el widget no aparece en la galería o no se puede agregar:**
+
+1. Asegurate de que la app esté en `/Applications/ApuntesMD.app` y que la hayas abierto al menos una vez.
+2. Si venís de otra Mac, desbloqueá primero la app como se indicó arriba y volvé a abrirla.
+3. Registrá la extensión del widget manualmente si hace falta:
+
+```bash
+pluginkit -a "/Applications/ApuntesMD.app/Contents/PlugIns/ApuntesMDWidget.appex"
+pluginkit -m -p com.apple.widgetkit-extension | grep -i apuntesmd
+```
+
+4. Cerrá y volvé a abrir la galería de widgets: **clic derecho en el escritorio → Editar widgets → buscar ApuntesMD**.
+5. Si el widget ya estaba en el escritorio y quedó bloqueado, en blanco o sin responder, quitalo (clic derecho → Quitar widget) y volvé a agregarlo.
+6. Si el widget no se ve o se ve oscuro, revisá **Configuración del Sistema → Escritorio y Dock → Widgets → Atenuar widgets en el escritorio: Nunca** y **Apariencia → Estilo de íconos y widgets: Predeterminado**.
+
+> **Requisitos:** macOS 26 o superior en Mac con Apple Silicon (arm64). La app no está notarizada; el aviso de Gatekeeper es esperable y se resuelve una sola vez con los pasos anteriores.
+
+### 3.4 Instalación rápida (ya realizada en este Mac)
 
 La aplicación ya está instalada en:
 
@@ -222,7 +198,7 @@ La extensión del widget está registrada en el sistema como:
 com.dnasta.apuntesmd.widget
 ```
 
-### 3.3 Instalar o reinstalar desde el proyecto
+### 3.5 Instalar o reinstalar desde el código fuente
 
 Abrí Terminal y ejecutá:
 
@@ -245,17 +221,17 @@ Otros scripts útiles:
 ```bash
 ./scripts/build.sh   # solo compila y deja la app en build/ApuntesMD.app
 ./scripts/run.sh     # abre /Applications/ApuntesMD.app (si no está, la instala)
-./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.0.dmg
+./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.1.dmg
 ```
 
-### 3.4 Primera apertura
+### 3.6 Primera apertura
 
 Al abrir la app por primera vez (o si no hay notas), se crea automáticamente una nota de bienvenida con una guía breve.
 
 - Podés editar esa nota o eliminarla.
 - La nota de bienvenida se guarda igual que cualquier otra.
 
-### 3.5 Primera vez que agregás el widget
+### 3.7 Primera vez que agregás el widget
 
 1. Abrí la app una vez y cerrala. Esto asegura que la extensión del widget quede registrada.
 2. Hacé clic derecho en el escritorio → **Editar widgets**.
@@ -264,7 +240,7 @@ Al abrir la app por primera vez (o si no hay notas), se crea automáticamente un
 
 Ver el detalle en la sección [4. Agregar widgets al escritorio](#4-agregar-widgets-al-escritorio).
 
-### 3.6 Si venís de la versión anterior («Notas de escritorio»)
+### 3.8 Si venís de la versión anterior («Notas de escritorio»)
 
 - Las notas se migran automáticamente la primera vez que se abre el editor de ApuntesMD.
 - La app anterior se elimina de `/Applications`.
@@ -510,7 +486,34 @@ Interacciones:
 - **Buscar:** `⌘F` abre la barra de búsqueda nativa del editor.
 - **Selección de texto, copiar, cortar, pegar:** comportamientos estándar de macOS.
 
-### 7.5 Vista previa
+### 7.5 Cinta de estilos y color para la selección
+
+Cuando seleccionás texto en el área de edición (modo Markdown crudo), aparece una **cinta de estilos** arriba del contenido, debajo de las lengüetas. Si no hay texto seleccionado, la cinta se oculta.
+
+La cinta permite aplicar al texto seleccionado:
+
+- **Negrita** → envuelve con `**texto**`.
+- **Cursiva** → envuelve con `*texto*`.
+- **Tachado** → envuelve con `~~texto~~`.
+- **Código** → envuelve con `` `texto` ``.
+- **Colores predefinidos** (círculos de color): rojo `#e11`, naranja `#f80`, amarillo `#cc0`, verde `#2a7`, azul `#07f`, violeta `#75f`, gris `#666`.
+- **Color personalizado:** escribí un valor hexadecimal en el campo (por ejemplo `#e11`, `#ff8800`, `#e11f`) y hacé clic en **Aplicar color** o presioná Enter.
+
+La colorización inserta las marcas extendidas alrededor de la selección:
+
+```markdown
+<!--color:#e11-->texto seleccionado<!--/color-->
+```
+
+Detalles:
+
+- El campo hexadecimal acepta `#` opcional y valores de 3, 4, 6 u 8 dígitos hexadecimales (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`).
+- Si el valor no es válido, el borde del campo se muestra en rojo y el botón **Aplicar color** queda deshabilitado.
+- La selección puede abarcar varias líneas: el color se mantiene entre líneas hasta el cierre `<!--/color-->`.
+- Las marcas de color se ven como texto en el editor crudo (son comentarios HTML) pero se **ocultan y aplican color** en la vista previa y en el widget.
+- Los botones de estilo funcionan como envoltura simple: si el texto ya estaba envuelto en el mismo estilo, se agrega otra envoltura (podés deshacer con `⌘Z`).
+
+### 7.6 Vista previa
 
 En el pie, el botón con forma de **ojo** cambia a la vista previa; el botón con forma de **lápiz** vuelve al editor.
 
@@ -518,20 +521,22 @@ La vista previa:
 
 - Renderiza encabezados, párrafos, listas con viñetas, listas numeradas, citas, bloques de código y líneas horizontales.
 - Aplica formato en línea (negrita, cursiva, enlaces, código en línea).
+- Muestra los colores del formato extendido `<!--color:#e11-->…<!--/color-->`.
 - Permite seleccionar texto.
 - Se actualiza al instante con el contenido actual.
 
-### 7.6 Pie del editor
+### 7.7 Pie del editor
 
 De izquierda a derecha:
 
 - Icono verde con tilde y texto **Guardado**: confirma que los cambios están en disco.
 - Contador de notas: por ejemplo **· 4 notas**.
 - Estadísticas de la nota actual: cantidad de palabras y caracteres (incluye la sintaxis Markdown).
-- Botón de **exportar** (icono de compartir): exporta la nota actual a `.md`.
+- Botón de **exportar** (icono de compartir): exporta la nota actual a `.md` (clásico o extendido).
+- Botón **?**: abre este manual de usuario dentro de la app.
 - Interruptor **lápiz / ojo**: cambia entre edición y vista previa.
 
-### 7.7 Cerrar el editor = salir de la app
+### 7.8 Cerrar el editor = salir de la app
 
 - Al cerrar la ventana con el **botón rojo**, `⌘W` o `⌘Q`, la aplicación **se cierra por completo**.
 - No queda un icono en el Dock ni un proceso en segundo plano.
@@ -638,6 +643,21 @@ Ejemplo de nota completa:
 - **Imágenes:** en la vista previa y el widget se muestra el texto/alt o el enlace según el renderizador; no se descargan imágenes remotas.
 - **Enlaces:** se muestran con texto clickeable/estilizado; el widget abre la nota al hacer clic, no el enlace.
 
+### 9.3 Colorizador extendido (`<!--color:#e11-->…<!--/color-->`)
+
+Además del Markdown estándar, ApuntesMD interpreta un formato extendido para colorear texto:
+
+```markdown
+<!--color:#e11-->texto en rojo<!--/color-->
+```
+
+- El color es un valor hexadecimal con `#`: 3, 4, 6 u 8 dígitos (`#e11`, `#ff0000`, `#ff000080`, etc.).
+- Se puede abrir y cerrar varias veces, anidar colores y abarcar varias líneas.
+- En la **vista previa** y en el **widget** las marcas se ocultan y el texto se muestra del color indicado.
+- En **editores o renderizadores Markdown estándar** las marcas son comentarios HTML: no se ven y el texto se muestra con el estilo normal.
+- Dentro de bloques de código cercados (```` ``` ````) las marcas no se interpretan: se muestran literalmente.
+- Al **exportar como Markdown clásico** las marcas de color se eliminan; al exportar como **Markdown extendido** se conservan.
+
 ---
 
 ## 10. Pegar texto con formato desde otras apps
@@ -716,7 +736,7 @@ La vista previa es útil para revisar el resultado antes de mostrarlo en el widg
 
 ## 12. Exportar una nota a `.md`
 
-Podés guardar una copia de la nota actual como archivo Markdown estándar.
+Podés guardar una copia de la nota actual como archivo Markdown, eligiendo entre **Markdown clásico** o **Markdown extendido**.
 
 ### 12.1 Cómo exportar
 
@@ -725,7 +745,15 @@ Tenés dos opciones:
 - **Botón de exportar** en el pie del editor (icono de caja con flecha hacia arriba).
 - **Menú Archivo → Exportar como .md…** o el atajo `⌘E`.
 
-### 12.2 Panel de guardado
+### 12.2 Elegir el tipo de Markdown
+
+Al exportar aparece un cuadro de diálogo con tres opciones:
+
+- **Markdown clásico:** guarda el contenido quitando las marcas de color extendidas (`<!--color:#e11-->` y `<!--/color-->`). El texto coloreado queda como texto normal, listo para cualquier visor Markdown estándar.
+- **Markdown extendido:** guarda el contenido completo de ApuntesMD, incluyendo las marcas de color `<!--color:...-->…<!--/color-->`. Se ve igual en ApuntesMD (vista previa y widget) y en otros visores las marcas quedan ocultas como comentarios HTML.
+- **Cancelar:** cierra sin exportar.
+
+### 12.3 Panel de guardado
 
 1. Se abre el panel de guardado de macOS.
 2. El nombre sugerido es `<Título de la nota>.md`.
@@ -734,14 +762,14 @@ Tenés dos opciones:
 3. Elegí la carpeta y el nombre que quieras.
 4. Hacé clic en **Exportar**.
 
-### 12.3 Qué se guarda
+### 12.4 Qué se guarda
 
-- Se guarda el **contenido Markdown crudo** de la nota, en UTF-8.
+- Se guarda el **contenido Markdown** de la nota en UTF-8, en la variante elegida (clásica o extendida).
 - No se guarda el título como parte del archivo (salvo que lo tengas escrito como encabezado en el contenido).
 - El archivo exportado es independiente: podés abrirlo en cualquier editor de texto, en Obsidian, VS Code, etc.
 - Exportar no modifica la nota original ni la elimina de ApuntesMD.
 
-### 12.4 Si ocurre un error
+### 12.5 Si ocurre un error
 
 Si no se puede escribir el archivo, se muestra un alerta con el mensaje **«No se pudo exportar la nota»** y el detalle del error del sistema.
 
@@ -820,7 +848,7 @@ ApuntesMD es completamente local:
 | Atajo | Acción |
 |---|---|
 | `⌘N` | Nueva nota |
-| `⌘E` | Exportar la nota actual como `.md` |
+| `⌘E` | Exportar la nota actual como `.md` (clásico o extendido) |
 | `⌘V` | Pegar; si el portapapeles tiene HTML/RTF, convierte a Markdown |
 | `⌘Z` | Deshacer edición |
 | `⇧⌘Z` | Rehacer edición |
@@ -835,6 +863,7 @@ ApuntesMD es completamente local:
 | Gesto | Acción |
 |---|---|
 | Clic en lengüeta | Cambiar a esa nota |
+| Seleccionar texto en el editor | Mostrar la cinta superior de estilos y colores |
 | Doble clic en lengüeta | Cambiar a la nota y enfocar el título para renombrar |
 | Clic derecho en lengüeta | Menú contextual **Renombrar** |
 | Clic en botón **+** de lengüetas | Crear nota nueva |
@@ -948,7 +977,7 @@ pluginkit -m -p com.apple.widgetkit-extension | grep -i apuntesmd
 Debería aparecer algo como:
 
 ```
-com.dnasta.apuntesmd.widget(1.0.0)
+com.dnasta.apuntesmd.widget(1.0.1)
 ```
 
 4. Si no aparece, reinstalá con `./scripts/install.sh`.
@@ -1044,6 +1073,14 @@ open "/Applications/ApuntesMD.app"
 
 ---
 
+### 17.13 Los colores no se ven en otro editor Markdown
+
+- El formato `<!--color:#e11-->…<!--/color-->` es una extensión de ApuntesMD basada en comentarios HTML. Los visores Markdown estándar no muestran las marcas (son comentarios), pero tampoco aplican el color: muestran el texto normal.
+- Para ApuntesMD, los colores se ven en la vista previa y en el widget.
+- Si querés exportar para otro visor sin marcas de color, elegí **Markdown clásico** al exportar.
+
+---
+
 ## 18. Preguntas frecuentes
 
 **¿Puedo editar la nota directamente en el widget?**  
@@ -1104,7 +1141,8 @@ Cerrá la app, quitá los widgets del escritorio, eliminá `/Applications/Apunte
 - **Widgets atenuados/vidrio** en macOS 27 cuando otra app está en primer plano: es comportamiento del sistema; se puede cambiar en Configuración del Sistema.
 - **Contenido largo recortado** en widgets, sin scroll.
 - **Conversión HTML/RTF**: cubre el formato habitual; no conserva colores, fuentes, columnas, comentarios, control de cambios ni imágenes `data:`. El respaldo RTF infiere encabezados por tamaño de fuente.
-- **Vista previa básica**: las tablas se ven como texto con barras, las imágenes no se descargan/renderizan como imagen y no se ejecuta HTML.
+- **Vista previa básica**: las tablas se ven como texto con barras, las imágenes no se descargan/renderizan como imagen y no se ejecuta HTML (salvo el colorizador extendido `<!--color:...-->` que sí se interpreta en ApuntesMD).
+- **Colorizador extendido no estándar**: `<!--color:#e11-->…<!--/color-->` solo aplica color en ApuntesMD (vista previa y widget). En el editor crudo se ven las marcas; en otros visores Markdown se ocultan sin aplicar color.
 - **Firma ad-hoc**: la app está firmada localmente, no está notarizada por Apple; es para uso local.
 - **Sin sincronización ni historial de versiones**: los cambios se guardan al instante, pero no hay historial; eliminaciones no se deshacen.
 - **Idioma**: interfaz y textos en español.
@@ -1148,7 +1186,7 @@ ApuntesMD/
 │   ├── build.sh                         Genera proyecto y compila
 │   ├── install.sh                       Instala en /Applications y registra widget
 │   ├── run.sh                           Abre la app instalada
-│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.0.dmg (app + manual + licencia)
+│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.1.dmg (app + manual + licencia)
 │   └── make_icon.swift                  Generador del icono
 ├── ApuntesMD.xcodeproj                  Generado por XcodeGen
 └── build/ApuntesMD.app                  Copia compilada
@@ -1163,7 +1201,7 @@ ApuntesMD/
   - `apuntesmd://edit/<uuid>` → abrir una nota
   - `apuntesmd://new` → crear una nota nueva
 - **Deployment target:** macOS 26.0
-- **Versión:** 1.0.0 (build 1)
+- **Versión:** 1.0.1 (build 1)
 - **Firma:** ad-hoc (`CODE_SIGN_IDENTITY: "-"`)
 - **Sandbox:** app sin sandbox; extensión de widget con App Sandbox (requisito de WidgetKit)
 

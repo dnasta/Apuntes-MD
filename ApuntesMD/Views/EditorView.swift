@@ -1,18 +1,38 @@
 import SwiftUI
 
+private struct ColorPreset: Identifiable {
+    let name: String
+    let hex: String
+    var id: String { hex }
+}
+
 struct EditorView: View {
     @EnvironmentObject private var store: NoteStore
+    @StateObject private var editorBridge = MarkdownEditorBridge()
     @State private var showPreview = false
     @State private var showDeleteConfirmation = false
     @State private var showManual = false
+    @State private var hexColor = "#e11"
     @FocusState private var titleFocused: Bool
 
     private let ink = Color.black.opacity(0.86)
+    private let colorPresets: [ColorPreset] = [
+        ColorPreset(name: "Rojo", hex: "#e11"),
+        ColorPreset(name: "Naranja", hex: "#f80"),
+        ColorPreset(name: "Amarillo", hex: "#cc0"),
+        ColorPreset(name: "Verde", hex: "#2a7"),
+        ColorPreset(name: "Azul", hex: "#07f"),
+        ColorPreset(name: "Violeta", hex: "#75f"),
+        ColorPreset(name: "Gris", hex: "#666")
+    ]
 
     var body: some View {
         VStack(spacing: 0) {
             header
             tabBar
+            if showsStyleRibbon {
+                styleRibbon
+            }
             separator
             content
             separator
@@ -157,6 +177,115 @@ struct EditorView: View {
         .help("Doble clic para renombrar en el campo de título")
     }
 
+    // MARK: - Cinta de estilos para la selección
+
+    private var showsStyleRibbon: Bool {
+        !showPreview && editorBridge.selectedRange.length > 0
+    }
+
+    private var hexIsValid: Bool {
+        ColorMarkdown.normalizedHex(hexColor) != nil
+    }
+
+    private var styleRibbon: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                Text("Estilos:")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.black.opacity(0.45))
+
+                formatButton("Negrita") {
+                    editorBridge.wrapSelection(prefix: "**", suffix: "**")
+                }
+                formatButton("Cursiva") {
+                    editorBridge.wrapSelection(prefix: "*", suffix: "*")
+                }
+                formatButton("Tachado") {
+                    editorBridge.wrapSelection(prefix: "~~", suffix: "~~")
+                }
+                formatButton("Código") {
+                    editorBridge.wrapSelection(prefix: "`", suffix: "`")
+                }
+
+                Rectangle()
+                    .fill(Color.black.opacity(0.12))
+                    .frame(width: 1, height: 18)
+                    .padding(.horizontal, 2)
+
+                Text("Color:")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.black.opacity(0.45))
+
+                ForEach(colorPresets) { preset in
+                    Button {
+                        applyColor(preset.hex)
+                    } label: {
+                        Circle()
+                            .fill(ColorMarkdown.color(fromHex: preset.hex) ?? .black)
+                            .frame(width: 16, height: 16)
+                            .overlay(
+                                Circle()
+                                    .strokeBorder(Color.black.opacity(0.18), lineWidth: 1)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .help("\(preset.name) (\(preset.hex))")
+                }
+
+                TextField("#e11", text: $hexColor)
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 11.5, design: .monospaced))
+                    .foregroundStyle(.black.opacity(0.82))
+                    .frame(width: 62)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 4)
+                    .background(Color.white, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 5, style: .continuous)
+                            .strokeBorder(hexIsValid ? Color.black.opacity(0.12) : Color.red.opacity(0.6), lineWidth: 1)
+                    )
+                    .onSubmit {
+                        applyColor(hexColor)
+                    }
+
+                Button("Aplicar color") {
+                    applyColor(hexColor)
+                }
+                .buttonStyle(.plain)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.black.opacity(hexIsValid ? 0.78 : 0.28))
+                .padding(.horizontal, 9)
+                .padding(.vertical, 4)
+                .background(Color.black.opacity(hexIsValid ? 0.07 : 0.03), in: Capsule())
+                .disabled(!hexIsValid)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+        }
+        .scrollIndicators(.hidden)
+        .background(Color.black.opacity(0.03))
+    }
+
+    private func formatButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.black.opacity(0.72))
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(Color.black.opacity(0.06), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .help("Aplicar \(title.lowercased()) al texto seleccionado")
+    }
+
+    private func applyColor(_ raw: String) {
+        guard let hex = ColorMarkdown.normalizedHex(raw) else { return }
+        hexColor = hex
+        editorBridge.wrapSelection(prefix: "<!--color:\(hex)-->", suffix: "<!--/color-->")
+    }
+
     // MARK: - Contenido
 
     @ViewBuilder
@@ -172,7 +301,8 @@ struct EditorView: View {
                             get: { store.content(for: note.id) },
                             set: { store.updateContent($0, for: note.id) }
                         ),
-                        noteID: note.id
+                        noteID: note.id,
+                        bridge: editorBridge
                     )
                     if note.content.isEmpty {
                         Text("Escribí en Markdown…")
@@ -222,7 +352,7 @@ struct EditorView: View {
                     .contentShape(Capsule())
             }
             .buttonStyle(.plain)
-            .help("Exportar como .md (⌘E)")
+            .help("Exportar como .md — clásico o extendido (⌘E)")
             .padding(.leading, 4)
 
             Button {

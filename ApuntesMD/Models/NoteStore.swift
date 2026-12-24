@@ -123,6 +123,24 @@ final class NoteStore: ObservableObject {
     func exportSelectedNote() {
         guard let note = selectedNote else { return }
 
+        let choice = NSAlert()
+        choice.messageText = "Exportar nota como Markdown"
+        choice.informativeText = "Markdown clásico quita las marcas de color extendidas (<!--color:...-->). Markdown extendido conserva el formato completo de ApuntesMD."
+        choice.addButton(withTitle: "Markdown clásico")
+        choice.addButton(withTitle: "Markdown extendido")
+        choice.addButton(withTitle: "Cancelar")
+
+        let selection = choice.runModal()
+        let exportContent: String
+        switch selection {
+        case .alertFirstButtonReturn:
+            exportContent = ColorMarkdown.removingDirectives(from: note.content)
+        case .alertSecondButtonReturn:
+            exportContent = note.content
+        default:
+            return
+        }
+
         let panel = NSSavePanel()
         panel.title = "Exportar nota como Markdown"
         panel.prompt = "Exportar"
@@ -134,7 +152,7 @@ final class NoteStore: ObservableObject {
         guard panel.runModal() == .OK, let url = panel.url else { return }
 
         do {
-            try note.content.write(to: url, atomically: true, encoding: .utf8)
+            try exportContent.write(to: url, atomically: true, encoding: .utf8)
         } catch {
             let alert = NSAlert()
             alert.messageText = "No se pudo exportar la nota"

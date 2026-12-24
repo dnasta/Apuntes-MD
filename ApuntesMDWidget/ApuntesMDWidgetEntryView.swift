@@ -123,11 +123,11 @@ struct WidgetMarkdownView: View {
     let family: WidgetFamily
 
     private enum BlockKind {
-        case heading(Int, String)
-        case paragraph(String)
-        case bullet(String)
-        case ordered(String, String)
-        case quote(String)
+        case heading(Int, [ColorSegment])
+        case paragraph([ColorSegment])
+        case bullet([ColorSegment])
+        case ordered(String, [ColorSegment])
+        case quote([ColorSegment])
         case code(String)
         case rule
     }
@@ -181,7 +181,6 @@ struct WidgetMarkdownView: View {
                 Text(inline(text))
                     .italic()
                     .font(.system(size: 13 * scale))
-                    .foregroundStyle(Color.black.opacity(0.68))
             }
 
         case .code(let text):
@@ -210,9 +209,18 @@ struct WidgetMarkdownView: View {
         }
     }
 
-    private func inline(_ text: String) -> AttributedString {
+    private func inline(_ segments: [ColorSegment]) -> AttributedString {
         let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
-        return (try? AttributedString(markdown: text, options: options)) ?? AttributedString(text)
+        var result = AttributedString()
+        for segment in segments where !segment.text.isEmpty {
+            var piece = (try? AttributedString(markdown: segment.text, options: options))
+                ?? AttributedString(segment.text)
+            if let hex = segment.hex, let color = ColorMarkdown.color(fromHex: hex) {
+                piece.foregroundColor = color
+            }
+            result.append(piece)
+        }
+        return result
     }
 
     private var blocks: [BlockKind] {
@@ -222,19 +230,28 @@ struct WidgetMarkdownView: View {
     private func parseBlocks(_ source: String) -> [BlockKind] {
         var result: [BlockKind] = []
         let lines = source.replacingOccurrences(of: "\r\n", with: "\n").components(separatedBy: "\n")
-        var paragraph: [String] = []
+        var paragraph: [ColorSegment] = []
+        var colorStack: [String] = []
         var index = 0
 
         func flushParagraph() {
             guard !paragraph.isEmpty else { return }
-            result.append(.paragraph(paragraph.joined(separator: " ")))
+            result.append(.paragraph(paragraph))
             paragraph.removeAll()
         }
 
-        while index < lines.count {
-            let trimmed = lines[index].trimmingCharacters(in: .whitespaces)
+        func appendParagraphLine(_ lineSegments: [ColorSegment]) {
+            if !paragraph.isEmpty {
+                ColorMarkdown.appendSegments([ColorSegment(text: " ", hex: nil)], to: &paragraph)
+            }
+            ColorMarkdown.appendSegments(lineSegments, to: &paragraph)
+        }
 
-            if trimmed.hasPrefix("```") {
+        while index < lines.count {
+            let rawLine = lines[index]
+            let rawTrimmed = rawLine.trimmingCharacters(in: .whitespaces)
+
+            if rawTrimmed.hasPrefix("```") {
                 flushParagraph()
                 var codeLines: [String] = []
                 index += 1
@@ -249,48 +266,56 @@ struct WidgetMarkdownView: View {
                 continue
             }
 
-            if trimmed.isEmpty {
+            var segments = ColorMarkdown.segments(fromLine: rawLine, stack: &colorStack)
+            segments = ColorMarkdown.trimWhitespace(segments)
+            let cleaned = ColorMarkdown.joinedText(segments)
+
+            if cleaned.isEmpty {
                 flushParagraph()
                 index += 1
                 continue
             }
 
-            if let heading = parseHeading(trimmed) {
+            if let heading = parseHeading(cleaned) {
                 flushParagraph()
-                result.append(.heading(heading.0, heading.1))
+                let content = ColorMarkdown.dropFirstCharacters(heading.0 + 1, from: segments)
+                result.append(.heading(heading.0, content))
                 index += 1
                 continue
             }
 
-            if trimmed == "---" || trimmed == "***" || trimmed == "___" {
+            if cleaned == "---" || cleaned == "***" || cleaned == "___" {
                 flushParagraph()
                 result.append(.rule)
                 index += 1
                 continue
             }
 
-            if trimmed.hasPrefix("- ") || trimmed.hasPrefix("* ") || trimmed.hasPrefix("+ ") {
+            if cleaned.hasPrefix("- ") || cleaned.hasPrefix("* ") || cleaned.hasPrefix("+ ") {
                 flushParagraph()
-                result.append(.bullet(String(trimmed.dropFirst(2))))
+                let content = ColorMarkdown.dropFirstCharacters(2, from: segments)
+                result.append(.bullet(content))
                 index += 1
                 continue
             }
 
-            if trimmed.hasPrefix("> ") {
+            if cleaned.hasPrefix("> ") {
                 flushParagraph()
-                result.append(.quote(String(trimmed.dropFirst(2))))
+                let content = ColorMarkdown.dropFirstCharacters(2, from: segments)
+                result.append(.quote(content))
                 index += 1
                 continue
             }
 
-            if let ordered = parseOrdered(trimmed) {
+            if let ordered = parseOrdered(cleaned) {
                 flushParagraph()
-                result.append(.ordered(ordered.0, ordered.1))
+                let content = ColorMarkdown.dropFirstCharacters(ordered.0.count + 2, from: segments)
+                result.append(.ordered(ordered.0, content))
                 index += 1
                 continue
             }
 
-            paragraph.append(trimmed)
+            appendParagraphLine(segments)
             index += 1
         }
 
