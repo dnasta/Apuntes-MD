@@ -144,8 +144,8 @@ macOS 26+ · Apple Silicon (arm64) · Xcode 27.3 (o SDK macOS 26+) · XcodeGen �
 ### 3.2 Instalar desde el DMG (sin compilar)
 
 1. Descargá el instalador desde la página de releases:
-   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.4** → archivo **`ApuntesMD-1.0.4.dmg`**.
-2. Hacé doble clic en `ApuntesMD-1.0.4.dmg` para montarlo. Se abre una ventana con:
+   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.5** → archivo **`ApuntesMD-1.0.5.dmg`**.
+2. Hacé doble clic en `ApuntesMD-1.0.5.dmg` para montarlo. Se abre una ventana con:
    - **`ApuntesMD.app`** (la aplicación).
    - Un acceso directo a **`/Applications`**.
    - **`MANUAL_DE_USUARIO.md`** (este manual), **`LICENSE`** y **`BootstrapIcons-LICENSE.txt`** (licencia MIT de los iconos).
@@ -221,7 +221,7 @@ Otros scripts útiles:
 ```bash
 ./scripts/build.sh   # solo compila y deja la app en build/ApuntesMD.app
 ./scripts/run.sh     # abre /Applications/ApuntesMD.app (si no está, la instala)
-./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.4.dmg
+./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.5.dmg
 ```
 
 ### 3.6 Primera apertura
@@ -526,8 +526,10 @@ Desde la cabecera del editor:
 **Insertar icono (botón de cuadrícula):**
 1. Hacé clic en el botón de cuadrícula de la cabecera.
 2. Se abre una ventana modal con una grilla de **2.079 iconos** de [Bootstrap Icons 1.13.2](https://icons.getbootstrap.com/) bajo licencia **MIT** (libre, gratuita y sin obligación de pedir permiso ni pagar regalías).
-3. Podés filtrar por nombre usando el buscador.
-4. Hacé clic en un icono para insertarlo en la posición del cursor como `<!--icon:nombre-->`.
+3. Los iconos se muestran **en color** (con degradados vivos deterministas, no monocromáticos).
+4. El botón **Ver en blanco y negro / Ver en color** convierte la vista previa de la grilla entre ambos modos sin cambiar el catálogo de iconos.
+5. Podés filtrar por nombre usando el buscador.
+6. Hacé clic en un icono para insertarlo en la posición del cursor como `<!--icon:nombre-->` (en color) o `<!--icon-mono:nombre-->` si la vista está en blanco y negro.
 5. El botón **Agregar icono desde disco…** abre un panel para elegir un archivo SVG, PNG, JPEG u otra imagen soportada; el archivo se copia a la carpeta de assets de ApuntesMD y se inserta como `<!--icon:archivo-->`.
 
 **Insertar gráfico o imagen (botón de foto):**
@@ -688,11 +690,14 @@ ApuntesMD también interpreta directivas extendidas para iconos y gráficos:
 
 ```markdown
 <!--icon:heart-->
+<!--icon-mono:heart-->
 <!--icon:mi-icono.svg-->
 <!--grafico:mi-imagen.png-->
 ```
 
-- **`<!--icon:nombre-->`** inserta un icono. Si `nombre` coincide con un icono de Bootstrap Icons se usa el catálogo incluido; si no, se busca un archivo con ese nombre en la carpeta de assets.
+- **`<!--icon:nombre-->`** inserta un icono **en color**: los iconos SVG monocromos de Bootstrap Icons se convierten automáticamente en un degradado de color vivo; los iconos propios se muestran con sus colores originales.
+- **`<!--icon-mono:nombre-->`** inserta el mismo icono en **blanco y negro** (para elegirlo, activá el botón *Ver en blanco y negro* en la ventana de iconos).
+- Si `nombre` coincide con un icono de Bootstrap Icons se usa el catálogo incluido; si no, se busca un archivo con ese nombre en la carpeta de assets.
 - **`<!--grafico:archivo-->`** inserta una imagen desde la carpeta de assets.
 - Los iconos se ven en la **vista previa** y en el **widget**; los gráficos también (escalados y recortados si no entran).
 - En **visores Markdown estándar** las directivas son comentarios HTML: no se ven. El icono o gráfico solo aparece en ApuntesMD.
@@ -1024,7 +1029,7 @@ pluginkit -m -p com.apple.widgetkit-extension | grep -i apuntesmd
 Debería aparecer algo como:
 
 ```
-com.dnasta.apuntesmd.widget(1.0.4)
+com.dnasta.apuntesmd.widget(1.0.5)
 ```
 
 4. Si no aparece, reinstalá con `./scripts/install.sh`.
@@ -1241,7 +1246,7 @@ ApuntesMD/
 │   ├── build.sh                         Genera proyecto y compila
 │   ├── install.sh                       Instala en /Applications y registra widget
 │   ├── run.sh                           Abre la app instalada
-│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.4.dmg (app + manual + licencia)
+│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.5.dmg (app + manual + licencia)
 │   └── make_icon.swift                  Generador del icono
 ├── ApuntesMD.xcodeproj                  Generado por XcodeGen
 └── build/ApuntesMD.app                  Copia compilada
@@ -1256,7 +1261,7 @@ ApuntesMD/
   - `apuntesmd://edit/<uuid>` → abrir una nota
   - `apuntesmd://new` → crear una nota nueva
 - **Deployment target:** macOS 26.0
-- **Versión:** 1.0.4 (build 5)
+- **Versión:** 1.0.5 (build 6)
 - **Firma:** ad-hoc (`CODE_SIGN_IDENTITY: "-"`)
 - **Sandbox:** app sin sandbox; extensión de widget con App Sandbox (requisito de WidgetKit)
 

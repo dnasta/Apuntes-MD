@@ -4,10 +4,11 @@ import AppKit
 struct IconPickerView: View {
     @Environment(\.dismiss) private var dismiss
 
-    let onSelect: (String) -> Void
-    let onPickFromDisk: () -> Void
+    let onSelect: (String, Bool) -> Void
+    let onPickFromDisk: (Bool) -> Void
 
     @State private var searchText = ""
+    @State private var monochrome = false
     private let iconNames = GraphicMarkdown.bootstrapIconNames()
     private let columns = [GridItem(.adaptive(minimum: 64), spacing: 6)]
 
@@ -33,7 +34,23 @@ struct IconPickerView: View {
                 }
                 Spacer()
                 Button {
-                    onPickFromDisk()
+                    monochrome.toggle()
+                } label: {
+                    Label(
+                        monochrome ? "Ver en color" : "Ver en blanco y negro",
+                        systemImage: monochrome ? "paintpalette.fill" : "circle.lefthalf.filled"
+                    )
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundStyle(.black.opacity(0.75))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(Color.black.opacity(0.06), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .help("Alternar la vista previa de los iconos entre color y blanco y negro")
+
+                Button {
+                    onPickFromDisk(monochrome)
                 } label: {
                     Label("Agregar icono desde disco…", systemImage: "folder")
                         .font(.system(size: 11.5, weight: .semibold))
@@ -96,11 +113,11 @@ struct IconPickerView: View {
                     LazyVGrid(columns: columns, spacing: 6) {
                         ForEach(filteredNames, id: \.self) { name in
                             Button {
-                                onSelect(name)
+                                onSelect(name, monochrome)
                                 dismiss()
                             } label: {
                                 VStack(spacing: 4) {
-                                    if let image = GraphicMarkdown.iconImage(named: name, pointSize: 24) {
+                                    if let image = GraphicMarkdown.iconImage(named: name, pointSize: 24, mono: monochrome) {
                                         Image(nsImage: image)
                                             .frame(width: 26, height: 26)
                                     } else {

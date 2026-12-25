@@ -224,8 +224,8 @@ struct WidgetMarkdownView: View {
                     attributed.foregroundColor = color
                 }
                 result = result + Text(attributed)
-            case .icon(let name):
-                if let image = GraphicMarkdown.iconImage(named: name, pointSize: iconSize) {
+            case .icon(let name, let mono):
+                if let image = GraphicMarkdown.iconImage(named: name, pointSize: iconSize, mono: mono) {
                     result = result + Text(Image(nsImage: image))
                 } else {
                     result = result + Text("[icono: \(name)]")

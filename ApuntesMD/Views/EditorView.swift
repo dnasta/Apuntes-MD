@@ -51,14 +51,16 @@ struct EditorView: View {
         }
         .sheet(isPresented: $showIconPicker) {
             IconPickerView(
-                onSelect: { name in
-                    editorBridge.insertAtCursor("<!--icon:\(name)-->")
+                onSelect: { name, mono in
+                    let directive = mono ? "icon-mono" : "icon"
+                    editorBridge.insertAtCursor("<!--\(directive):\(name)-->")
                     showIconPicker = false
                 },
-                onPickFromDisk: {
+                onPickFromDisk: { mono in
                     showIconPicker = false
+                    let directive = mono ? "icon-mono" : "icon"
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-                        pickFile(directive: "icon", title: "Elegir icono", prompt: "Insertar icono")
+                        pickFile(directive: directive, title: "Elegir icono", prompt: "Insertar icono")
                     }
                 }
             )
