@@ -40,25 +40,25 @@ struct MarkdownPreview: View {
     private func blockView(_ kind: BlockKind) -> some View {
         switch kind {
         case .heading(let level, let text):
-            Text(inline(text))
+            inlineText(text, baseSize: headingSize(level))
                 .font(.system(size: headingSize(level), weight: level <= 2 ? .bold : .semibold))
                 .padding(.top, 6)
 
         case .paragraph(let text):
-            Text(inline(text))
+            inlineText(text, baseSize: 13.5)
                 .font(.system(size: 13.5))
                 .lineSpacing(3)
 
         case .bullet(let text):
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text("•").foregroundStyle(.black.opacity(0.45))
-                Text(inline(text)).font(.system(size: 13.5))
+                inlineText(text, baseSize: 13.5).font(.system(size: 13.5))
             }
 
         case .ordered(let number, let text):
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text("\(number).").foregroundStyle(.black.opacity(0.45))
-                Text(inline(text)).font(.system(size: 13.5))
+                inlineText(text, baseSize: 13.5).font(.system(size: 13.5))
             }
 
         case .quote(let text):
@@ -66,7 +66,7 @@ struct MarkdownPreview: View {
                 RoundedRectangle(cornerRadius: 1.5)
                     .fill(Color.black.opacity(0.18))
                     .frame(width: 3)
-                Text(inline(text))
+                inlineText(text, baseSize: 13.5)
                     .italic()
                     .font(.system(size: 13.5))
             }
@@ -98,16 +98,32 @@ struct MarkdownPreview: View {
         }
     }
 
-    private func inline(_ segments: [ColorSegment]) -> AttributedString {
+    private func inlineText(_ segments: [ColorSegment], baseSize: CGFloat) -> Text {
         let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
-        var result = AttributedString()
-        for segment in segments where !segment.text.isEmpty {
-            var piece = (try? AttributedString(markdown: segment.text, options: options))
-                ?? AttributedString(segment.text)
-            if let hex = segment.hex, let color = ColorMarkdown.color(fromHex: hex) {
-                piece.foregroundColor = color
+        let iconSize = max(12, baseSize * 1.15)
+        var result = Text("")
+        for piece in GraphicMarkdown.pieces(from: segments) {
+            switch piece {
+            case .text(let text, let hex):
+                var attributed = (try? AttributedString(markdown: text, options: options))
+                    ?? AttributedString(text)
+                if let hex, let color = ColorMarkdown.color(fromHex: hex) {
+                    attributed.foregroundColor = color
+                }
+                result = result + Text(attributed)
+            case .icon(let name):
+                if let image = GraphicMarkdown.iconImage(named: name, pointSize: iconSize) {
+                    result = result + Text(Image(nsImage: image))
+                } else {
+                    result = result + Text("[icono: \(name)]")
+                }
+            case .graphic(let name):
+                if let image = GraphicMarkdown.graphicImage(named: name, maxWidth: 420, maxHeight: 320) {
+                    result = result + Text(Image(nsImage: image))
+                } else {
+                    result = result + Text("[gráfico: \(name)]")
+                }
             }
-            result.append(piece)
         }
         return result
     }

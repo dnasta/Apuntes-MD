@@ -125,7 +125,7 @@ final class NoteStore: ObservableObject {
 
         let choice = NSAlert()
         choice.messageText = "Exportar nota como Markdown"
-        choice.informativeText = "Markdown clásico quita las marcas de color extendidas (<!--color:...-->). Markdown extendido conserva el formato completo de ApuntesMD."
+        choice.informativeText = "Markdown clásico quita las marcas extendidas de color, iconos y gráficos. Markdown extendido conserva el formato completo de ApuntesMD."
         choice.addButton(withTitle: "Markdown clásico")
         choice.addButton(withTitle: "Markdown extendido")
         choice.addButton(withTitle: "Cancelar")
@@ -134,7 +134,7 @@ final class NoteStore: ObservableObject {
         let exportContent: String
         switch selection {
         case .alertFirstButtonReturn:
-            exportContent = ColorMarkdown.removingDirectives(from: note.content)
+            exportContent = GraphicMarkdown.removingDirectives(from: ColorMarkdown.removingDirectives(from: note.content))
         case .alertSecondButtonReturn:
             exportContent = note.content
         default:

@@ -1,4 +1,6 @@
 import SwiftUI
+import AppKit
+import UniformTypeIdentifiers
 
 private struct ColorPreset: Identifiable {
     let name: String
@@ -14,6 +16,7 @@ struct EditorView: View {
     @State private var showManual = false
     @State private var hexColor = "#e11"
     @State private var showColorWheel = false
+    @State private var showIconPicker = false
     @FocusState private var titleFocused: Bool
 
     private let ink = Color.black.opacity(0.86)
@@ -45,6 +48,20 @@ struct EditorView: View {
         .background(EditorWindowConfigurator())
         .sheet(isPresented: $showManual) {
             UserManualView()
+        }
+        .sheet(isPresented: $showIconPicker) {
+            IconPickerView(
+                onSelect: { name in
+                    editorBridge.insertAtCursor("<!--icon:\(name)-->")
+                    showIconPicker = false
+                },
+                onPickFromDisk: {
+                    showIconPicker = false
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                        pickFile(directive: "icon", title: "Elegir icono", prompt: "Insertar icono")
+                    }
+                }
+            )
         }
         .onReceive(NotificationCenter.default.publisher(for: .showUserManual)) { _ in
             showManual = true
@@ -83,6 +100,32 @@ struct EditorView: View {
             .font(.system(size: 18, weight: .semibold))
             .foregroundStyle(ink)
             .focused($titleFocused)
+
+            Button {
+                showIconPicker = true
+            } label: {
+                Image(systemName: "square.grid.2x2")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.black.opacity(showPreview ? 0.2 : 0.55))
+                    .frame(width: 26, height: 26)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(showPreview)
+            .help("Insertar icono")
+
+            Button {
+                pickFile(directive: "grafico", title: "Elegir gráfico o imagen", prompt: "Insertar gráfico")
+            } label: {
+                Image(systemName: "photo")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.black.opacity(showPreview ? 0.2 : 0.55))
+                    .frame(width: 26, height: 26)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(showPreview)
+            .help("Insertar gráfico o imagen desde el disco")
 
             Button {
                 showDeleteConfirmation = true
@@ -303,6 +346,31 @@ struct EditorView: View {
         guard let hex = ColorMarkdown.normalizedHex(raw) else { return }
         hexColor = hex
         editorBridge.applyColor(hex)
+    }
+
+    private func pickFile(directive: String, title: String, prompt: String) {
+        let panel = NSOpenPanel()
+        panel.title = title
+        panel.prompt = prompt
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        panel.canChooseFiles = true
+        var allowed: [UTType] = [.image]
+        if let svg = UTType(filenameExtension: "svg") {
+            allowed.append(svg)
+        }
+        panel.allowedContentTypes = allowed
+
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        guard let filename = SharedNoteStorage.importAsset(from: url) else {
+            let alert = NSAlert()
+            alert.messageText = "No se pudo importar el archivo"
+            alert.informativeText = "Revisá los permisos del archivo e intentá de nuevo."
+            alert.alertStyle = .warning
+            alert.runModal()
+            return
+        }
+        editorBridge.insertAtCursor("<!--\(directive):\(filename)-->")
     }
 
     // MARK: - Contenido

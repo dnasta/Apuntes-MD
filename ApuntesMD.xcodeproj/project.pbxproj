@@ -12,20 +12,25 @@
 		0B07ED41C59CC0098448292D /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80F5ACBAC3718CE703A5B806 /* Note.swift */; };
 		0E80CE2AA2DC12102874EC5E /* ColorWheelPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2231328341B2B382C4BD1A2F /* ColorWheelPicker.swift */; };
 		1CE96E435C991024532C68A8 /* NoteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB50E4CB45FD18CAA000A605 /* NoteStore.swift */; };
+		222A9D5C134FE9BBEC46FA47 /* IconPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91B65D86034E40DAE7844FD /* IconPickerView.swift */; };
 		348E481A904AA5DF091033C3 /* NoteWidgetConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF2D297932CB31053991842 /* NoteWidgetConfiguration.swift */; };
 		3C8D586CBAEDC7F43A04228B /* SharedNoteStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A083252865DD50A13C16448 /* SharedNoteStorage.swift */; };
 		4BD208C789517193F0001410 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80F5ACBAC3718CE703A5B806 /* Note.swift */; };
 		4F95EB5E2A28C093BA6181CE /* SharedNoteStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A083252865DD50A13C16448 /* SharedNoteStorage.swift */; };
 		536DB35500CFD20586BFC9BA /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4529FC100C1DC95AF5D1700D /* EditorView.swift */; };
 		5371A428368A7DE2573E5211 /* RichTextToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A5E2EE6FD33E1AD0D44E278 /* RichTextToMarkdown.swift */; };
+		5783962F58D195425CAD20CB /* BootstrapIcons.json in Resources */ = {isa = PBXBuildFile; fileRef = A53948E301468A6B1B8C37A9 /* BootstrapIcons.json */; };
 		5974C9787C8FC111CCD80019 /* MarkdownTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1680FB577AFFB22EA5E128F0 /* MarkdownTextView.swift */; };
+		5A66A91A918AA1082BFF2B71 /* GraphicMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EC17A31249742697833D635 /* GraphicMarkdown.swift */; };
 		5D9740D3300DDDE3B38970E5 /* HTMLToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30D86D9EAAB783B33318B08B /* HTMLToMarkdown.swift */; };
 		6C67B93CEBCC0F2A412E9255 /* MarkdownPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7754B1CC9BE3F794CBB5E98 /* MarkdownPreview.swift */; };
 		6E179F6F3C5DA9BE0B14D9A4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A3516F1929F8D0A434602AE /* Assets.xcassets */; };
+		7DE7ED1FFFB1D154C3165CBC /* GraphicMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EC17A31249742697833D635 /* GraphicMarkdown.swift */; };
 		83CB58E57B02D5D424FCC558 /* ApuntesMDWidgetEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F117623A27E3FFA08B1AD3D /* ApuntesMDWidgetEntryView.swift */; };
 		8C272481C9744D3A712BCA5F /* EditorWindowSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56CA83CACAC47AC9E268C09D /* EditorWindowSupport.swift */; };
 		8E5357EC21A5323652A5A36E /* AttributedToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1584F369152C442DCA6E35 /* AttributedToMarkdown.swift */; };
 		94BFE4E3E71C975A5B689F81 /* ColorMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39AED64052A2704007FBA0F1 /* ColorMarkdown.swift */; };
+		9DC574B42D03F026FFF9EBA5 /* BootstrapIcons-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 173B791ADEC89696D1441E6E /* BootstrapIcons-LICENSE.txt */; };
 		A17435147E1E4F719CB0311E /* ColorMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39AED64052A2704007FBA0F1 /* ColorMarkdown.swift */; };
 		B6F9C790B863792F8A2BB1D7 /* MANUAL_DE_USUARIO.md in Resources */ = {isa = PBXBuildFile; fileRef = A49199B691F1DF37A28AE32E /* MANUAL_DE_USUARIO.md */; };
 		BC54F0C32B5084807972CC8E /* RichTextToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A5E2EE6FD33E1AD0D44E278 /* RichTextToMarkdown.swift */; };
@@ -34,6 +39,8 @@
 		D682C81D2A10CB59A96668DD /* ApuntesMDWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 27287E7B8B2D09B63DAE41E8 /* ApuntesMDWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E0D290AC5760F21334CE4984 /* AttributedToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1584F369152C442DCA6E35 /* AttributedToMarkdown.swift */; };
 		EDA514F3D06CC0D0DC7F5FAD /* ApuntesMDApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F224ABFAFB2BFDEC4936FF3C /* ApuntesMDApp.swift */; };
+		EDBFD13B5865D1ED1F1BE3CA /* BootstrapIcons.json in Resources */ = {isa = PBXBuildFile; fileRef = A53948E301468A6B1B8C37A9 /* BootstrapIcons.json */; };
+		F34DEFB1A279C4CD7FD5E2E8 /* BootstrapIcons-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 173B791ADEC89696D1441E6E /* BootstrapIcons-LICENSE.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -61,8 +68,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0EC17A31249742697833D635 /* GraphicMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphicMarkdown.swift; sourceTree = "<group>"; };
 		0F117623A27E3FFA08B1AD3D /* ApuntesMDWidgetEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApuntesMDWidgetEntryView.swift; sourceTree = "<group>"; };
 		1680FB577AFFB22EA5E128F0 /* MarkdownTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownTextView.swift; sourceTree = "<group>"; };
+		173B791ADEC89696D1441E6E /* BootstrapIcons-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "BootstrapIcons-LICENSE.txt"; sourceTree = "<group>"; };
 		2231328341B2B382C4BD1A2F /* ColorWheelPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorWheelPicker.swift; sourceTree = "<group>"; };
 		27287E7B8B2D09B63DAE41E8 /* ApuntesMDWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ApuntesMDWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		30D86D9EAAB783B33318B08B /* HTMLToMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLToMarkdown.swift; sourceTree = "<group>"; };
@@ -76,7 +85,9 @@
 		7A1584F369152C442DCA6E35 /* AttributedToMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributedToMarkdown.swift; sourceTree = "<group>"; };
 		80F5ACBAC3718CE703A5B806 /* Note.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Note.swift; sourceTree = "<group>"; };
 		A49199B691F1DF37A28AE32E /* MANUAL_DE_USUARIO.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = MANUAL_DE_USUARIO.md; sourceTree = "<group>"; };
+		A53948E301468A6B1B8C37A9 /* BootstrapIcons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = BootstrapIcons.json; sourceTree = "<group>"; };
 		B13493932D3610F42EB6113D /* ApuntesMDWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApuntesMDWidget.swift; sourceTree = "<group>"; };
+		C91B65D86034E40DAE7844FD /* IconPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconPickerView.swift; sourceTree = "<group>"; };
 		D7754B1CC9BE3F794CBB5E98 /* MarkdownPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownPreview.swift; sourceTree = "<group>"; };
 		DB50E4CB45FD18CAA000A605 /* NoteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteStore.swift; sourceTree = "<group>"; };
 		DE005538C8761F9D245A44A5 /* ApuntesMDWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApuntesMDWidgetBundle.swift; sourceTree = "<group>"; };
@@ -92,6 +103,7 @@
 				A49199B691F1DF37A28AE32E /* MANUAL_DE_USUARIO.md */,
 				A24EAF4407AC4A83161828A4 /* ApuntesMD */,
 				316D36478CF2C1DEDE39060A /* ApuntesMDWidget */,
+				8582B6F25E9B1692DB4C9BC8 /* Resources */,
 				37F04CA7C041E1DAB36C4E19 /* Shared */,
 				258144E9F1023C6D770D146F /* Products */,
 			);
@@ -130,12 +142,22 @@
 			children = (
 				7A1584F369152C442DCA6E35 /* AttributedToMarkdown.swift */,
 				39AED64052A2704007FBA0F1 /* ColorMarkdown.swift */,
+				0EC17A31249742697833D635 /* GraphicMarkdown.swift */,
 				30D86D9EAAB783B33318B08B /* HTMLToMarkdown.swift */,
 				80F5ACBAC3718CE703A5B806 /* Note.swift */,
 				3A5E2EE6FD33E1AD0D44E278 /* RichTextToMarkdown.swift */,
 				7A083252865DD50A13C16448 /* SharedNoteStorage.swift */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		8582B6F25E9B1692DB4C9BC8 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				173B791ADEC89696D1441E6E /* BootstrapIcons-LICENSE.txt */,
+				A53948E301468A6B1B8C37A9 /* BootstrapIcons.json */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		A24EAF4407AC4A83161828A4 /* ApuntesMD */ = {
@@ -155,6 +177,7 @@
 				2231328341B2B382C4BD1A2F /* ColorWheelPicker.swift */,
 				4529FC100C1DC95AF5D1700D /* EditorView.swift */,
 				56CA83CACAC47AC9E268C09D /* EditorWindowSupport.swift */,
+				C91B65D86034E40DAE7844FD /* IconPickerView.swift */,
 				D7754B1CC9BE3F794CBB5E98 /* MarkdownPreview.swift */,
 				1680FB577AFFB22EA5E128F0 /* MarkdownTextView.swift */,
 				E9BA83A287A9343F16F16A23 /* UserManualView.swift */,
@@ -178,6 +201,7 @@
 			buildConfigurationList = 07AE5A9671B3EA221AF98964 /* Build configuration list for PBXNativeTarget "ApuntesMDWidget" */;
 			buildPhases = (
 				F72986E711F8595F88BCBA72 /* Sources */,
+				39A171A83C48603680B8358B /* Resources */,
 			);
 			buildRules = (
 			);
@@ -255,7 +279,18 @@
 			buildActionMask = 2147483647;
 			files = (
 				6E179F6F3C5DA9BE0B14D9A4 /* Assets.xcassets in Resources */,
+				9DC574B42D03F026FFF9EBA5 /* BootstrapIcons-LICENSE.txt in Resources */,
+				EDBFD13B5865D1ED1F1BE3CA /* BootstrapIcons.json in Resources */,
 				B6F9C790B863792F8A2BB1D7 /* MANUAL_DE_USUARIO.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		39A171A83C48603680B8358B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F34DEFB1A279C4CD7FD5E2E8 /* BootstrapIcons-LICENSE.txt in Resources */,
+				5783962F58D195425CAD20CB /* BootstrapIcons.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -272,7 +307,9 @@
 				0E80CE2AA2DC12102874EC5E /* ColorWheelPicker.swift in Sources */,
 				536DB35500CFD20586BFC9BA /* EditorView.swift in Sources */,
 				8C272481C9744D3A712BCA5F /* EditorWindowSupport.swift in Sources */,
+				5A66A91A918AA1082BFF2B71 /* GraphicMarkdown.swift in Sources */,
 				D5AADD21FAD047BAB2597644 /* HTMLToMarkdown.swift in Sources */,
+				222A9D5C134FE9BBEC46FA47 /* IconPickerView.swift in Sources */,
 				6C67B93CEBCC0F2A412E9255 /* MarkdownPreview.swift in Sources */,
 				5974C9787C8FC111CCD80019 /* MarkdownTextView.swift in Sources */,
 				4BD208C789517193F0001410 /* Note.swift in Sources */,
@@ -292,6 +329,7 @@
 				83CB58E57B02D5D424FCC558 /* ApuntesMDWidgetEntryView.swift in Sources */,
 				8E5357EC21A5323652A5A36E /* AttributedToMarkdown.swift in Sources */,
 				94BFE4E3E71C975A5B689F81 /* ColorMarkdown.swift in Sources */,
+				7DE7ED1FFFB1D154C3165CBC /* GraphicMarkdown.swift in Sources */,
 				5D9740D3300DDDE3B38970E5 /* HTMLToMarkdown.swift in Sources */,
 				0B07ED41C59CC0098448292D /* Note.swift in Sources */,
 				348E481A904AA5DF091033C3 /* NoteWidgetConfiguration.swift in Sources */,
@@ -382,7 +420,7 @@
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
@@ -404,7 +442,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -487,7 +525,7 @@
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
@@ -503,7 +541,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

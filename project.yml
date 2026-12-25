@@ -14,8 +14,8 @@ settings:
     DEVELOPMENT_TEAM: ""
     ENABLE_HARDENED_RUNTIME: NO
     ENABLE_APP_SANDBOX: NO
-    MARKETING_VERSION: "1.0.3"
-    CURRENT_PROJECT_VERSION: "4"
+    MARKETING_VERSION: "1.0.4"
+    CURRENT_PROJECT_VERSION: "5"
     COMBINE_HIDPI_IMAGES: YES
 targets:
   ApuntesMD:
@@ -28,13 +28,17 @@ targets:
       - path: Shared
       - path: MANUAL_DE_USUARIO.md
         buildPhase: resources
+      - path: Resources/BootstrapIcons.json
+        buildPhase: resources
+      - path: Resources/BootstrapIcons-LICENSE.txt
+        buildPhase: resources
     info:
       path: ApuntesMD/Info.plist
       properties:
         CFBundleDisplayName: ApuntesMD
         CFBundleName: ApuntesMD
-        CFBundleShortVersionString: "1.0.3"
-        CFBundleVersion: "4"
+        CFBundleShortVersionString: "1.0.4"
+        CFBundleVersion: "5"
         LSApplicationCategoryType: public.app-category.productivity
         LSMinimumSystemVersion: "26.0"
         CFBundleURLTypes:
@@ -58,13 +62,17 @@ targets:
           - Info.plist
           - ApuntesMDWidget.entitlements
       - path: Shared
+      - path: Resources/BootstrapIcons.json
+        buildPhase: resources
+      - path: Resources/BootstrapIcons-LICENSE.txt
+        buildPhase: resources
     info:
       path: ApuntesMDWidget/Info.plist
       properties:
         CFBundleDisplayName: ApuntesMD
         CFBundleName: ApuntesMDWidget
-        CFBundleShortVersionString: "1.0.3"
-        CFBundleVersion: "4"
+        CFBundleShortVersionString: "1.0.4"
+        CFBundleVersion: "5"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:

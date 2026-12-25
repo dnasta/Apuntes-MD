@@ -2,7 +2,7 @@
 
 **ApuntesMD es un widget de escritorio para macOS** que muestra una nota en Markdown por cada instancia colocada en el escritorio. Al hacer clic en el widget se abre un editor Markdown para esa nota; al cerrar el editor, la aplicación se cierra por completo. Permite tener varias notas y varios widgets, cada uno con su propia nota, con guardado instantáneo y sin cuentas ni servicios en la nube.
 
-**Versión:** 1.0.3
+**Versión:** 1.0.4
 
 ## Funcionalidades principales
 
@@ -10,9 +10,11 @@
 - **Una nota por widget**, con asignación automática de una nota distinta a cada instancia nueva.
 - **Clic en el widget → editor de la nota** directamente; cerrar el editor cierra la app (no queda en segundo plano).
 - **Editor Markdown** con lengüetas para todas las notas, título editable y vista previa.
-- **Cinta de estilos y colores para la selección**: al seleccionar texto en el editor crudo aparecen negrita, cursiva, tachado, código, colores predefinidos, un campo para ingresar un color hexadecimal y un **selector visual con círculo RGB** y deslizador de brillo; aplica el colorizador extendido `<!--color:#e11-->…<!--/color-->`, que la vista previa y el widget renderizan en color y los visores Markdown estándar ignoran. Si el texto ya tiene color, al elegir otro se reemplaza el anterior.
+- **Cinta de estilos y colores para la selección**: negrita, cursiva, tachado, código, colores predefinidos, campo hexadecimal y selector visual con círculo RGB; aplica el colorizador extendido `<!--color:#e11-->…<!--/color-->`.
+- **Iconos libres incluidos**: ventana modal con 2.079 iconos de Bootstrap Icons (licencia MIT) con buscador, más opción de agregar un icono desde el disco. Se insertan en la posición del cursor como `<!--icon:nombre-->`.
+- **Gráficos e imágenes**: botón para elegir un archivo de imagen del disco e insertarlo en la nota como `<!--grafico:archivo-->`. La vista previa y el widget renderizan iconos y gráficos.
 - **Pegado inteligente**: convierte automáticamente a Markdown el texto con formato copiado de Word, Pages, navegadores u otras apps (HTML/RTF).
-- **Exportación a `.md` en dos variantes**: Markdown clásico (quita las marcas de color extendidas) o Markdown extendido (las conserva).
+- **Exportación a `.md` en dos variantes**: Markdown clásico (quita todas las marcas extendidas) o Markdown extendido (las conserva).
 - **Guardado instantáneo** en cada cambio y actualización de los widgets.
 - **Manual de usuario integrado** en la app (Ayuda → Manual de usuario, botón **?**) y en este repositorio.
 - **Todo local**: sin cuentas, sin telemetría y sin sincronización con la nube.
@@ -22,7 +24,7 @@
 
 - **macOS 26 o superior** (desarrollado y probado en macOS 27).
 - **Mac con Apple Silicon (arm64)**.
-- Para **usar la app ya compilada**: descargar `ApuntesMD-1.0.3.dmg` desde [Releases](https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.3) y arrastrar `ApuntesMD.app` a Aplicaciones (la app tiene firma ad-hoc y no está notarizada; la primera vez se abre con clic derecho → Abrir).
+- Para **usar la app ya compilada**: descargar `ApuntesMD-1.0.4.dmg` desde [Releases](https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.4) y arrastrar `ApuntesMD.app` a Aplicaciones (la app tiene firma ad-hoc y no está notarizada; la primera vez se abre con clic derecho → Abrir).
 - Para **compilar desde el código fuente**: Xcode con SDK de macOS 26 o superior (probado con Xcode 27.3) y XcodeGen (probado con 2.49.1), más permisos de escritura en el proyecto y en `/Applications`.
 
 ---
@@ -173,11 +175,11 @@ macOS 26+ · Apple Silicon (arm64) · Xcode 27.3 (o SDK macOS 26+) · XcodeGen �
 ### 3.2 Instalar desde el DMG (sin compilar)
 
 1. Descargá el instalador desde la página de releases:
-   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.3** → archivo **`ApuntesMD-1.0.3.dmg`**.
-2. Hacé doble clic en `ApuntesMD-1.0.3.dmg` para montarlo. Se abre una ventana con:
+   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.4** → archivo **`ApuntesMD-1.0.4.dmg`**.
+2. Hacé doble clic en `ApuntesMD-1.0.4.dmg` para montarlo. Se abre una ventana con:
    - **`ApuntesMD.app`** (la aplicación).
    - Un acceso directo a **`/Applications`**.
-   - **`MANUAL_DE_USUARIO.md`** (este manual) y **`LICENSE`**.
+   - **`MANUAL_DE_USUARIO.md`** (este manual), **`LICENSE`** y **`BootstrapIcons-LICENSE.txt`** (licencia MIT de los iconos).
 3. Arrastrá **`ApuntesMD.app`** al acceso directo **Aplicaciones**.
 4. Expulsá el DMG.
 5. Abrí **Aplicaciones** y hacé **clic derecho sobre ApuntesMD → Abrir → Abrir**. La app está firmada localmente (ad-hoc) y no está notarizada por Apple, así que la primera vez macOS pide confirmación.
@@ -250,7 +252,7 @@ Otros scripts útiles:
 ```bash
 ./scripts/build.sh   # solo compila y deja la app en build/ApuntesMD.app
 ./scripts/run.sh     # abre /Applications/ApuntesMD.app (si no está, la instala)
-./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.3.dmg
+./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.4.dmg
 ```
 
 ### 3.6 Primera apertura
@@ -486,7 +488,11 @@ De izquierda a derecha:
 
 1. **Icono de nota**.
 2. **Campo de título**: editá el nombre de la nota actual. Los cambios se guardan mientras escribís y se ven al instante en las lengüetas y en el widget.
-3. **Botón de papelera**: elimina la nota actual. Está deshabilitado (gris claro) si solo queda una nota.
+3. **Botón Insertar icono** (cuadrícula): abre una ventana modal con el catálogo de iconos libres y un botón para agregar un icono desde el disco.
+4. **Botón Insertar gráfico** (foto): abre un panel para elegir una imagen del disco e insertarla en la nota.
+5. **Botón de papelera**: elimina la nota actual. Está deshabilitado (gris claro) si solo queda una nota.
+
+Los botones de insertar icono y gráfico están deshabilitados mientras se muestra la vista previa; volvé al modo edición (lápiz) para usarlos.
 
 Si el título queda vacío, la nota se muestra como **Sin título** en lengüetas y widgets, aunque el campo siga vacío para que puedas escribir.
 
@@ -544,7 +550,25 @@ Detalles:
 - Los botones de estilo funcionan como envoltura simple: si el texto ya estaba envuelto en el mismo estilo, se agrega otra envoltura (podés deshacer con `⌘Z`).
 - En cambio, al aplicar un color sobre un texto que ya tiene color, **se reemplaza el color anterior** en lugar de anidar marcas nuevas. Si la selección es solo una parte de un texto coloreado, se divide el color original y solo se cambia la parte seleccionada.
 
-### 7.6 Vista previa
+### 7.6 Insertar iconos y gráficos
+
+Desde la cabecera del editor:
+
+**Insertar icono (botón de cuadrícula):**
+1. Hacé clic en el botón de cuadrícula de la cabecera.
+2. Se abre una ventana modal con una grilla de **2.079 iconos** de [Bootstrap Icons 1.13.2](https://icons.getbootstrap.com/) bajo licencia **MIT** (libre, gratuita y sin obligación de pedir permiso ni pagar regalías).
+3. Podés filtrar por nombre usando el buscador.
+4. Hacé clic en un icono para insertarlo en la posición del cursor como `<!--icon:nombre-->`.
+5. El botón **Agregar icono desde disco…** abre un panel para elegir un archivo SVG, PNG, JPEG u otra imagen soportada; el archivo se copia a la carpeta de assets de ApuntesMD y se inserta como `<!--icon:archivo-->`.
+
+**Insertar gráfico o imagen (botón de foto):**
+1. Hacé clic en el botón de foto de la cabecera.
+2. Se abre un panel para elegir un archivo de imagen del disco (PNG, JPEG, SVG, TIFF, GIF, HEIC, etc.).
+3. El archivo se copia a la carpeta de assets y se inserta en la posición del cursor como `<!--grafico:archivo-->`.
+
+Los gráficos se escalan para entrar en la vista previa y en el widget (en el widget, según su tamaño). Los iconos se escalan al tamaño de la tipografía del bloque.
+
+### 7.7 Vista previa
 
 En el pie, el botón con forma de **ojo** cambia a la vista previa; el botón con forma de **lápiz** vuelve al editor.
 
@@ -556,7 +580,7 @@ La vista previa:
 - Permite seleccionar texto.
 - Se actualiza al instante con el contenido actual.
 
-### 7.7 Pie del editor
+### 7.8 Pie del editor
 
 De izquierda a derecha:
 
@@ -567,7 +591,7 @@ De izquierda a derecha:
 - Botón **?**: abre este manual de usuario dentro de la app.
 - Interruptor **lápiz / ojo**: cambia entre edición y vista previa.
 
-### 7.8 Cerrar el editor = salir de la app
+### 7.9 Cerrar el editor = salir de la app
 
 - Al cerrar la ventana con el **botón rojo**, `⌘W` o `⌘Q`, la aplicación **se cierra por completo**.
 - No queda un icono en el Dock ni un proceso en segundo plano.
@@ -689,6 +713,29 @@ Además del Markdown estándar, ApuntesMD interpreta un formato extendido para c
 - Dentro de bloques de código cercados (```` ``` ````) las marcas no se interpretan: se muestran literalmente.
 - Al **exportar como Markdown clásico** las marcas de color se eliminan; al exportar como **Markdown extendido** se conservan.
 
+### 9.4 Iconos y gráficos extendidos
+
+ApuntesMD también interpreta directivas extendidas para iconos y gráficos:
+
+```markdown
+<!--icon:heart-->
+<!--icon:mi-icono.svg-->
+<!--grafico:mi-imagen.png-->
+```
+
+- **`<!--icon:nombre-->`** inserta un icono. Si `nombre` coincide con un icono de Bootstrap Icons se usa el catálogo incluido; si no, se busca un archivo con ese nombre en la carpeta de assets.
+- **`<!--grafico:archivo-->`** inserta una imagen desde la carpeta de assets.
+- Los iconos se ven en la **vista previa** y en el **widget**; los gráficos también (escalados y recortados si no entran).
+- En **visores Markdown estándar** las directivas son comentarios HTML: no se ven. El icono o gráfico solo aparece en ApuntesMD.
+- Al **exportar como Markdown clásico** se quitan todas las marcas extendidas (color, iconos y gráficos); al exportar como **Markdown extendido** se conservan.
+- La carpeta de assets compartida es:
+
+```
+~/Library/Containers/com.dnasta.apuntesmd.widget/Data/Library/Application Support/ApuntesMD/assets/
+```
+
+- Los iconos de Bootstrap Icons se incluyen en `Resources/BootstrapIcons.json` y su licencia MIT en `Resources/BootstrapIcons-LICENSE.txt`.
+
 ---
 
 ## 10. Pegar texto con formato desde otras apps
@@ -780,8 +827,8 @@ Tenés dos opciones:
 
 Al exportar aparece un cuadro de diálogo con tres opciones:
 
-- **Markdown clásico:** guarda el contenido quitando las marcas de color extendidas (`<!--color:#e11-->` y `<!--/color-->`). El texto coloreado queda como texto normal, listo para cualquier visor Markdown estándar.
-- **Markdown extendido:** guarda el contenido completo de ApuntesMD, incluyendo las marcas de color `<!--color:...-->…<!--/color-->`. Se ve igual en ApuntesMD (vista previa y widget) y en otros visores las marcas quedan ocultas como comentarios HTML.
+- **Markdown clásico:** guarda el contenido quitando las marcas extendidas de color, iconos y gráficos (`<!--color:...-->`, `<!--/color-->`, `<!--icon:...-->`, `<!--grafico:...-->`). El texto queda como Markdown estándar, listo para cualquier visor.
+- **Markdown extendido:** guarda el contenido completo de ApuntesMD, incluyendo las marcas de color, iconos y gráficos. Se ve igual en ApuntesMD (vista previa y widget) y en otros visores las marcas quedan ocultas como comentarios HTML.
 - **Cancelar:** cierra sin exportar.
 
 ### 12.3 Panel de guardado
@@ -1008,7 +1055,7 @@ pluginkit -m -p com.apple.widgetkit-extension | grep -i apuntesmd
 Debería aparecer algo como:
 
 ```
-com.dnasta.apuntesmd.widget(1.0.3)
+com.dnasta.apuntesmd.widget(1.0.4)
 ```
 
 4. Si no aparece, reinstalá con `./scripts/install.sh`.
@@ -1108,7 +1155,7 @@ open "/Applications/ApuntesMD.app"
 
 - El formato `<!--color:#e11-->…<!--/color-->` es una extensión de ApuntesMD basada en comentarios HTML. Los visores Markdown estándar no muestran las marcas (son comentarios), pero tampoco aplican el color: muestran el texto normal.
 - Para ApuntesMD, los colores se ven en la vista previa y en el widget.
-- Si querés exportar para otro visor sin marcas de color, elegí **Markdown clásico** al exportar.
+- Si querés exportar para otro visor sin marcas extendidas (color, iconos o gráficos), elegí **Markdown clásico** al exportar.
 
 ---
 
@@ -1173,7 +1220,8 @@ Cerrá la app, quitá los widgets del escritorio, eliminá `/Applications/Apunte
 - **Contenido largo recortado** en widgets, sin scroll.
 - **Conversión HTML/RTF**: cubre el formato habitual; no conserva colores, fuentes, columnas, comentarios, control de cambios ni imágenes `data:`. El respaldo RTF infiere encabezados por tamaño de fuente.
 - **Vista previa básica**: las tablas se ven como texto con barras, las imágenes no se descargan/renderizan como imagen y no se ejecuta HTML (salvo el colorizador extendido `<!--color:...-->` que sí se interpreta en ApuntesMD).
-- **Colorizador extendido no estándar**: `<!--color:#e11-->…<!--/color-->` solo aplica color en ApuntesMD (vista previa y widget). En el editor crudo se ven las marcas; en otros visores Markdown se ocultan sin aplicar color.
+- **Formato extendido no estándar**: `<!--color:#e11-->…<!--/color-->`, `<!--icon:...-->` y `<!--grafico:...-->` solo se renderizan en ApuntesMD (vista previa y widget). En el editor crudo se ven las marcas; en otros visores Markdown se ocultan sin aplicar color ni mostrar iconos/gráficos.
+- **Gráficos e iconos**: se guardan en la carpeta de assets; si se mueve o borra el archivo, la directiva muestra un texto de reemplazo. Los gráficos grandes se escalan y recortan dentro de los widgets.
 - **Firma ad-hoc**: la app está firmada localmente, no está notarizada por Apple; es para uso local.
 - **Sin sincronización ni historial de versiones**: los cambios se guardan al instante, pero no hay historial; eliminaciones no se deshacen.
 - **Idioma**: interfaz y textos en español.
@@ -1193,7 +1241,9 @@ ApuntesMD/
 ├── Shared/
 │   ├── Note.swift                       Modelo de nota
 │   ├── SharedNoteStorage.swift          Almacenamiento JSON, migración, enlaces y asignación de widgets
-│   ├── RichTextToMarkdown.swift         Detección de HTML/RTF en el portapapeles
+│   ├── ColorMarkdown.swift              Parser del colorizador extendido y paleta hexadecimal
+│   ├── GraphicMarkdown.swift            Parser de iconos/gráficos y carga de imágenes
+│   ├── RichTextToMarkdown.swift         Detección de HTML/RTF del portapapeles
 │   ├── HTMLToMarkdown.swift             Conversor HTML → Markdown
 │   └── AttributedToMarkdown.swift       Respaldo RTF → Markdown
 ├── ApuntesMD/                           App anfitriona + editor
@@ -1204,6 +1254,8 @@ ApuntesMD/
 │   ├── Views/EditorWindowSupport.swift  Fondo y configuración de ventana
 │   ├── Views/MarkdownTextView.swift     NSTextView con pegado enriquecido → Markdown
 │   ├── Views/MarkdownPreview.swift      Vista previa del Markdown
+│   ├── Views/ColorWheelPicker.swift     Selector visual de color RGB
+│   ├── Views/IconPickerView.swift       Catálogo modal de iconos (Bootstrap Icons)
 │   ├── Assets.xcassets/AppIcon.appiconset/  Icono de la app
 │   └── Info.plist                       Generado por XcodeGen
 ├── ApuntesMDWidget/                     Extensión WidgetKit
@@ -1213,11 +1265,14 @@ ApuntesMD/
 │   ├── ApuntesMDWidgetEntryView.swift   Vista del widget y render de Markdown
 │   ├── ApuntesMDWidget.entitlements     App Sandbox
 │   └── Info.plist                       Generado por XcodeGen
+├── Resources/
+│   ├── BootstrapIcons.json              Catálogo de 2.079 iconos Bootstrap Icons (MIT)
+│   └── BootstrapIcons-LICENSE.txt       Licencia MIT de Bootstrap Icons
 ├── scripts/
 │   ├── build.sh                         Genera proyecto y compila
 │   ├── install.sh                       Instala en /Applications y registra widget
 │   ├── run.sh                           Abre la app instalada
-│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.3.dmg (app + manual + licencia)
+│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.4.dmg (app + manual + licencia)
 │   └── make_icon.swift                  Generador del icono
 ├── ApuntesMD.xcodeproj                  Generado por XcodeGen
 └── build/ApuntesMD.app                  Copia compilada
@@ -1232,7 +1287,7 @@ ApuntesMD/
   - `apuntesmd://edit/<uuid>` → abrir una nota
   - `apuntesmd://new` → crear una nota nueva
 - **Deployment target:** macOS 26.0
-- **Versión:** 1.0.3 (build 4)
+- **Versión:** 1.0.4 (build 5)
 - **Firma:** ad-hoc (`CODE_SIGN_IDENTITY: "-"`)
 - **Sandbox:** app sin sandbox; extensión de widget con App Sandbox (requisito de WidgetKit)
 
@@ -1328,6 +1383,8 @@ ApuntesMD se distribuye bajo la **GNU General Public License v3.0 (GPL-3.0)**.
 - Copyright © 2026 Dario Nasta
 
 Esta licencia permite usar, estudiar, compartir y modificar el software libremente, siempre que las versiones derivadas se distribuyan bajo la misma licencia y se preserve la autoría original.
+
+**Componentes de terceros:** los iconos incluidos provienen de **Bootstrap Icons 1.13.2** (https://icons.getbootstrap.com/), distribuidos bajo licencia **MIT**; el texto de su licencia está en `Resources/BootstrapIcons-LICENSE.txt` y embebido en la app.
 
 ---
 

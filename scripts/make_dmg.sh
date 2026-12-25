@@ -24,6 +24,7 @@ cp -R "build/ApuntesMD.app" "$VOLUME_DIR/ApuntesMD.app"
 ln -s /Applications "$VOLUME_DIR/Aplicaciones"
 cp "MANUAL_DE_USUARIO.md" "$VOLUME_DIR/MANUAL_DE_USUARIO.md"
 cp "LICENSE" "$VOLUME_DIR/LICENSE"
+cp "Resources/BootstrapIcons-LICENSE.txt" "$VOLUME_DIR/BootstrapIcons-LICENSE.txt"
 
 rm -f "$DMG_PATH"
 hdiutil create \

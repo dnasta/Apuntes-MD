@@ -44,6 +44,38 @@ enum SharedNoteStorage {
         directoryURL.appendingPathComponent("notes.json")
     }
 
+    static var assetsDirectoryURL: URL {
+        directoryURL.appendingPathComponent("assets", isDirectory: true)
+    }
+
+    /// Copia un archivo elegido por el usuario a la carpeta compartida de assets
+    /// y devuelve el nombre de archivo asignado (sin ruta).
+    static func importAsset(from sourceURL: URL) -> String? {
+        let fm = FileManager.default
+        let directory = assetsDirectoryURL
+        do {
+            try fm.createDirectory(at: directory, withIntermediateDirectories: true)
+            let ext = sourceURL.pathExtension
+            let rawBase = sourceURL.deletingPathExtension().lastPathComponent
+            let invalid = CharacterSet(charactersIn: "/\\:*?\"<>|\n\r")
+            let cleanedBase = rawBase
+                .components(separatedBy: invalid)
+                .joined(separator: "-")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let base = cleanedBase.isEmpty ? "archivo" : cleanedBase
+            var candidate = ext.isEmpty ? base : "\(base).\(ext)"
+            var counter = 2
+            while fm.fileExists(atPath: directory.appendingPathComponent(candidate).path) {
+                candidate = ext.isEmpty ? "\(base)-\(counter)" : "\(base)-\(counter).\(ext)"
+                counter += 1
+            }
+            try fm.copyItem(at: sourceURL, to: directory.appendingPathComponent(candidate))
+            return candidate
+        } catch {
+            return nil
+        }
+    }
+
     /// Migra las notas guardadas por versiones anteriores (Notas de escritorio).
     static func migrateLegacyIfNeeded() {
         let fm = FileManager.default

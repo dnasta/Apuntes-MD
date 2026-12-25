@@ -34,6 +34,18 @@ final class MarkdownEditorBridge: ObservableObject {
         updateSelection(from: textView)
     }
 
+    func insertAtCursor(_ text: String) {
+        guard let textView else { return }
+        let range = textView.selectedRange()
+        guard textView.shouldChangeText(in: range, replacementString: text) else { return }
+        textView.replaceCharacters(in: range, with: text)
+        textView.didChangeText()
+        let cursor = NSRange(location: range.location + (text as NSString).length, length: 0)
+        textView.setSelectedRange(cursor)
+        textView.window?.makeFirstResponder(textView)
+        updateSelection(from: textView)
+    }
+
     private static let colorOpenPattern = try! NSRegularExpression(
         pattern: "<!--\\s*color\\s*:\\s*#[0-9A-Fa-f]{3,8}\\s*-->",
         options: [.caseInsensitive]
