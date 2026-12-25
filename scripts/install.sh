@@ -12,6 +12,10 @@ OLD_APPEX="$OLD_APP/Contents/PlugIns/NotasWidget.appex"
 
 pkill -x "ApuntesMD" 2>/dev/null || true
 pkill -x "Notas de escritorio" 2>/dev/null || true
+# Terminar también el proceso de la extensión del widget para que el sistema
+# cargue la versión recién instalada en lugar de seguir usando la anterior.
+pkill -f "ApuntesMDWidget.appex/Contents/MacOS/ApuntesMDWidget" 2>/dev/null || true
+pkill -f "NotasWidget.appex/Contents/MacOS/NotasWidget" 2>/dev/null || true
 sleep 1
 
 # Desregistrar y quitar la app anterior si existía

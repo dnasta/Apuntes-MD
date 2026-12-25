@@ -1133,6 +1133,25 @@ open "/Applications/ApuntesMD.app"
 
 ---
 
+### 17.14 El widget no muestra iconos o novedades después de actualizar
+
+WidgetKit puede mantener vivo un proceso anterior de la extensión del widget, que sigue usando el código viejo aunque la app esté actualizada. Si después de instalar una versión nueva el widget no muestra iconos, colores u otra novedad:
+
+1. Cerrá la app ApuntesMD.
+2. Terminá el proceso de la extensión y volvé a abrir la app para que se recargue el widget:
+
+```bash
+pkill -f "ApuntesMDWidget.appex/Contents/MacOS/ApuntesMDWidget" 2>/dev/null || true
+open "/Applications/ApuntesMD.app"
+```
+
+3. Cerrá el editor con el botón rojo (eso fuerza la recarga de los widgets).
+4. Si sigue igual, quitá el widget del escritorio y volvé a agregarlo.
+
+El script `./scripts/install.sh` ya incluye este reinicio de la extensión al instalar.
+
+---
+
 ## 18. Preguntas frecuentes
 
 **¿Puedo editar la nota directamente en el widget?**  
