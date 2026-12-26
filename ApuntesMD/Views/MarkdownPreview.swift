@@ -75,7 +75,7 @@ struct MarkdownPreview: View {
         case .code(let text):
             Text(text)
                 .font(.system(size: 12, design: .monospaced))
-                .foregroundStyle(Color.black.opacity(0.84))
+                .foregroundStyle(Color.black.opacity(0.58))
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Color.black.opacity(0.05), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
@@ -107,6 +107,13 @@ struct MarkdownPreview: View {
             case .text(let text, let hex):
                 var attributed = (try? AttributedString(markdown: text, options: options))
                     ?? AttributedString(text)
+                let codeRanges = attributed.runs.compactMap { run -> Range<AttributedString.Index>? in
+                    guard let intent = run.inlinePresentationIntent, intent.contains(.code) else { return nil }
+                    return run.range
+                }
+                for range in codeRanges {
+                    attributed[range].foregroundColor = Color.black.opacity(0.58)
+                }
                 if let hex, let color = ColorMarkdown.color(fromHex: hex) {
                     attributed.foregroundColor = color
                 }

@@ -142,6 +142,7 @@ struct WidgetMarkdownView: View {
                 blockView(block)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder
@@ -151,27 +152,38 @@ struct WidgetMarkdownView: View {
             inlineText(text, baseSize: headingSize(level) * scale)
                 .font(.system(size: headingSize(level) * scale, weight: level <= 2 ? .bold : .semibold))
                 .foregroundStyle(Color.black.opacity(0.86))
-                .lineLimit(level == 1 ? 2 : 1)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
         case .paragraph(let text):
             inlineText(text, baseSize: 13 * scale)
                 .font(.system(size: 13 * scale))
                 .foregroundStyle(Color.black.opacity(0.80))
                 .lineSpacing(1.5)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
         case .bullet(let text):
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text("•").foregroundStyle(Color.black.opacity(0.4))
-                inlineText(text, baseSize: 13 * scale).foregroundStyle(Color.black.opacity(0.80))
+                inlineText(text, baseSize: 13 * scale)
+                    .foregroundStyle(Color.black.opacity(0.80))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .font(.system(size: 13 * scale))
+            .frame(maxWidth: .infinity, alignment: .leading)
 
         case .ordered(let number, let text):
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text("\(number).").foregroundStyle(Color.black.opacity(0.4))
-                inlineText(text, baseSize: 13 * scale).foregroundStyle(Color.black.opacity(0.80))
+                inlineText(text, baseSize: 13 * scale)
+                    .foregroundStyle(Color.black.opacity(0.80))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .font(.system(size: 13 * scale))
+            .frame(maxWidth: .infinity, alignment: .leading)
 
         case .quote(let text):
             HStack(alignment: .top, spacing: 5) {
@@ -181,15 +193,19 @@ struct WidgetMarkdownView: View {
                 inlineText(text, baseSize: 13 * scale)
                     .italic()
                     .font(.system(size: 13 * scale))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
 
         case .code(let text):
             Text(text)
                 .font(.system(size: 11.5 * scale, design: .monospaced))
-                .foregroundStyle(Color.black.opacity(0.78))
+                .foregroundStyle(Color.black.opacity(0.58))
                 .padding(6)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Color.black.opacity(0.05), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                .fixedSize(horizontal: false, vertical: true)
                 .lineLimit(6)
 
         case .rule:
@@ -209,6 +225,16 @@ struct WidgetMarkdownView: View {
         }
     }
 
+    private func styleInlineCode(_ attributed: inout AttributedString) {
+        let codeRanges = attributed.runs.compactMap { run -> Range<AttributedString.Index>? in
+            guard let intent = run.inlinePresentationIntent, intent.contains(.code) else { return nil }
+            return run.range
+        }
+        for range in codeRanges {
+            attributed[range].foregroundColor = Color.black.opacity(0.58)
+        }
+    }
+
     private func inlineText(_ segments: [ColorSegment], baseSize: CGFloat) -> Text {
         let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
         let iconSize = max(11, baseSize * 1.15)
@@ -220,6 +246,7 @@ struct WidgetMarkdownView: View {
             case .text(let text, let hex):
                 var attributed = (try? AttributedString(markdown: text, options: options))
                     ?? AttributedString(text)
+                styleInlineCode(&attributed)
                 if let hex, let color = ColorMarkdown.color(fromHex: hex) {
                     attributed.foregroundColor = color
                 }
