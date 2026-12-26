@@ -64,35 +64,44 @@ struct ApuntesMDWidgetEntryView: View {
     }
 
     private var noteContent: some View {
-        VStack(alignment: .leading, spacing: family == .systemSmall ? 5 : 7) {
-            HStack(spacing: 5) {
-                Image(systemName: "note.text")
-                    .font(.system(size: 9.5, weight: .semibold))
-                Text(entry.title)
-                    .font(.system(size: 10.5, weight: .semibold))
-                    .lineLimit(1)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(.black.opacity(0.5))
+        GeometryReader { proxy in
+            let horizontalPadding: CGFloat = family == .systemSmall ? 13 : 16
+            let verticalPadding: CGFloat = family == .systemSmall ? 12 : 14
+            let innerWidth = max(0, proxy.size.width - horizontalPadding * 2)
+            let innerHeight = max(0, proxy.size.height - verticalPadding * 2)
 
-            if entry.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                VStack(alignment: .leading, spacing: 5) {
-                    Image(systemName: "pencil.line")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(.black.opacity(0.42))
-                    Text("Hacé clic para escribir…")
-                        .font(.system(size: 12.5))
-                        .foregroundStyle(.black.opacity(0.55))
+            VStack(alignment: .leading, spacing: family == .systemSmall ? 5 : 7) {
+                HStack(spacing: 5) {
+                    Image(systemName: "note.text")
+                        .font(.system(size: 9.5, weight: .semibold))
+                    Text(entry.title)
+                        .font(.system(size: 10.5, weight: .semibold))
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            } else {
-                WidgetMarkdownView(markdown: entry.content, family: family)
+                .foregroundStyle(.black.opacity(0.5))
+
+                if entry.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Image(systemName: "pencil.line")
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundStyle(.black.opacity(0.42))
+                        Text("Hacé clic para escribir…")
+                            .font(.system(size: 12.5))
+                            .foregroundStyle(.black.opacity(0.55))
+                    }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .clipped()
+                } else {
+                    WidgetMarkdownView(markdown: entry.content, family: family)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .clipped()
+                }
             }
+            .frame(width: innerWidth, height: innerHeight, alignment: .topLeading)
+            .clipped()
+            .padding(.horizontal, horizontalPadding)
+            .padding(.vertical, verticalPadding)
         }
-        .padding(.horizontal, family == .systemSmall ? 13 : 16)
-        .padding(.vertical, family == .systemSmall ? 12 : 14)
     }
 
     private var emptyContent: some View {

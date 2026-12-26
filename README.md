@@ -2,14 +2,14 @@
 
 **ApuntesMD es un widget de escritorio para macOS** que muestra una nota en Markdown por cada instancia colocada en el escritorio. Al hacer clic en el widget se abre un editor Markdown para esa nota; al cerrar el editor, la aplicación se cierra por completo. Permite tener varias notas y varios widgets, cada uno con su propia nota, con guardado instantáneo y sin cuentas ni servicios en la nube.
 
-**Versión:** 1.0.6
+**Versión:** 1.0.7
 
 ## Funcionalidades principales
 
-- **Widget de escritorio nativo (WidgetKit)** en tamaños pequeño, mediano y grande, con fondo blanco, texto oscuro y ajuste de línea automático.
+- **Widget de escritorio nativo (WidgetKit)** en tamaños pequeño, mediano y grande, con fondo blanco, texto oscuro, ajuste de línea automático y comienzo siempre visible (título y primera parte de la nota).
 - **Una nota por widget**, con asignación automática de una nota distinta a cada instancia nueva.
 - **Clic en el widget → editor de la nota** directamente; cerrar el editor cierra la app (no queda en segundo plano).
-- **Editor Markdown** con lengüetas para todas las notas, título editable y vista previa.
+- **Editor Markdown** con lengüetas para todas las notas, título editable y vista previa desplazable.
 - **Cinta de estilos y colores para la selección**: negrita, cursiva, tachado, código, colores predefinidos, campo hexadecimal y selector visual con círculo RGB; aplica el colorizador extendido `<!--color:#e11-->…<!--/color-->`. El código en línea se muestra en gris, igual que los bloques de código.
 - **Iconos libres incluidos en color**: ventana modal con 2.079 iconos de Bootstrap Icons (licencia MIT) con buscador, todos mostrados en color (degradados vivos) y un botón para alternar la vista entre color y blanco y negro; opción de agregar un icono desde el disco. Se insertan en la posición del cursor como `<!--icon:nombre-->` (color) o `<!--icon-mono:nombre-->` (blanco y negro).
 - **Gráficos e imágenes**: botón para elegir un archivo de imagen del disco e insertarlo en la nota como `<!--grafico:archivo-->`. La vista previa y el widget renderizan iconos y gráficos.
@@ -24,7 +24,7 @@
 
 - **macOS 26 o superior** (desarrollado y probado en macOS 27).
 - **Mac con Apple Silicon (arm64)**.
-- Para **usar la app ya compilada**: descargar `ApuntesMD-1.0.6.dmg` desde [Releases](https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.6) y arrastrar `ApuntesMD.app` a Aplicaciones (la app tiene firma ad-hoc y no está notarizada; la primera vez se abre con clic derecho → Abrir).
+- Para **usar la app ya compilada**: descargar `ApuntesMD-1.0.7.dmg` desde [Releases](https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.7) y arrastrar `ApuntesMD.app` a Aplicaciones (la app tiene firma ad-hoc y no está notarizada; la primera vez se abre con clic derecho → Abrir).
 - Para **compilar desde el código fuente**: Xcode con SDK de macOS 26 o superior (probado con Xcode 27.3) y XcodeGen (probado con 2.49.1), más permisos de escritura en el proyecto y en `/Applications`.
 
 ---
@@ -175,8 +175,8 @@ macOS 26+ · Apple Silicon (arm64) · Xcode 27.3 (o SDK macOS 26+) · XcodeGen �
 ### 3.2 Instalar desde el DMG (sin compilar)
 
 1. Descargá el instalador desde la página de releases:
-   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.6** → archivo **`ApuntesMD-1.0.6.dmg`**.
-2. Hacé doble clic en `ApuntesMD-1.0.6.dmg` para montarlo. Se abre una ventana con:
+   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.7** → archivo **`ApuntesMD-1.0.7.dmg`**.
+2. Hacé doble clic en `ApuntesMD-1.0.7.dmg` para montarlo. Se abre una ventana con:
    - **`ApuntesMD.app`** (la aplicación).
    - Un acceso directo a **`/Applications`**.
    - **`MANUAL_DE_USUARIO.md`** (este manual), **`LICENSE`** y **`BootstrapIcons-LICENSE.txt`** (licencia MIT de los iconos).
@@ -252,7 +252,7 @@ Otros scripts útiles:
 ```bash
 ./scripts/build.sh   # solo compila y deja la app en build/ApuntesMD.app
 ./scripts/run.sh     # abre /Applications/ApuntesMD.app (si no está, la instala)
-./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.6.dmg
+./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.7.dmg
 ```
 
 ### 3.6 Primera apertura
@@ -382,9 +382,10 @@ Para que se vean siempre blancos y a color:
 
 Los widgets no tienen scroll. Si la nota es más larga que el espacio disponible:
 
-- Se muestra lo que entra.
-- El resto se recorta.
-- Para leer toda la nota, hacé clic en el widget y mirala en el editor o en la vista previa.
+- El widget siempre muestra el **título** y el **comienzo de la nota** desde arriba; el texto se ajusta en varias líneas al ancho disponible.
+- El contenido que no entra se recorta por abajo.
+- WidgetKit no permite desplazar el texto de un widget con la rueda del ratón ni con gestos de scroll dentro del widget.
+- Para leer toda la nota, hacé clic en el widget y mirala en el editor o en la vista previa (ahí sí podés desplazarte con la rueda del ratón).
 
 ---
 
@@ -1062,7 +1063,7 @@ pluginkit -m -p com.apple.widgetkit-extension | grep -i apuntesmd
 Debería aparecer algo como:
 
 ```
-com.dnasta.apuntesmd.widget(1.0.6)
+com.dnasta.apuntesmd.widget(1.0.7)
 ```
 
 4. Si no aparece, reinstalá con `./scripts/install.sh`.
@@ -1298,7 +1299,7 @@ ApuntesMD/
 │   ├── build.sh                         Genera proyecto y compila
 │   ├── install.sh                       Instala en /Applications y registra widget
 │   ├── run.sh                           Abre la app instalada
-│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.6.dmg (app + manual + licencia)
+│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.7.dmg (app + manual + licencia)
 │   └── make_icon.swift                  Generador del icono
 ├── ApuntesMD.xcodeproj                  Generado por XcodeGen
 └── build/ApuntesMD.app                  Copia compilada
@@ -1313,7 +1314,7 @@ ApuntesMD/
   - `apuntesmd://edit/<uuid>` → abrir una nota
   - `apuntesmd://new` → crear una nota nueva
 - **Deployment target:** macOS 26.0
-- **Versión:** 1.0.6 (build 7)
+- **Versión:** 1.0.7 (build 8)
 - **Firma:** ad-hoc (`CODE_SIGN_IDENTITY: "-"`)
 - **Sandbox:** app sin sandbox; extensión de widget con App Sandbox (requisito de WidgetKit)
 
