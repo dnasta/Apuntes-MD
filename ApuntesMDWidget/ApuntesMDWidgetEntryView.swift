@@ -141,17 +141,101 @@ struct WidgetMarkdownView: View {
         case rule
     }
 
+    private var isExtraLargePortrait: Bool {
+        if #available(macOS 27.0, *) {
+            return family == .systemExtraLargePortrait
+        }
+        return false
+    }
+
+    private var isThreeColumnFamily: Bool {
+        family == .systemExtraLarge
+    }
+
     private var scale: CGFloat {
-        family == .systemSmall ? 0.86 : 1.0
+        switch family {
+        case .systemSmall:
+            return 0.86
+        case .systemExtraLarge:
+            return 1.04
+        default:
+            return isExtraLargePortrait ? 1.04 : 1.0
+        }
+    }
+
+    private var maxBlocks: Int {
+        if isThreeColumnFamily || isExtraLargePortrait { return 60 }
+        return 18
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: family == .systemSmall ? 2.5 : 4) {
-            ForEach(Array(blocks.prefix(18).enumerated()), id: \.offset) { _, block in
-                blockView(block)
+        Group {
+            if isThreeColumnFamily {
+                let columns = splitIntoColumns(Array(blocks.prefix(maxBlocks)))
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(Array(columns.enumerated()), id: \.offset) { _, columnBlocks in
+                        VStack(alignment: .leading, spacing: 4) {
+                            ForEach(Array(columnBlocks.enumerated()), id: \.offset) { _, block in
+                                blockView(block)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    }
+                }
+            } else {
+                VStack(alignment: .leading, spacing: family == .systemSmall ? 2.5 : 4) {
+                    ForEach(Array(blocks.prefix(maxBlocks).enumerated()), id: \.offset) { _, block in
+                        blockView(block)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func blockWeight(_ block: BlockKind) -> Double {
+        switch block {
+        case .heading(let level, let text):
+            return Double(ColorMarkdown.joinedText(text).count + level * 4 + 8)
+        case .paragraph(let text), .bullet(let text), .quote(let text):
+            return Double(max(1, ColorMarkdown.joinedText(text).count) + 6)
+        case .ordered(_, let text):
+            return Double(max(1, ColorMarkdown.joinedText(text).count) + 6)
+        case .code(let text):
+            return Double(max(1, text.count) + 8)
+        case .rule:
+            return 4
+        }
+    }
+
+    private func splitIntoColumns(_ blocks: [BlockKind]) -> [[BlockKind]] {
+        guard !blocks.isEmpty else { return [[], [], []] }
+        let weights = blocks.map(blockWeight)
+        let total = weights.reduce(0, +)
+        let target = total / 3
+
+        var columns: [[BlockKind]] = [[]]
+        var columnWeight: Double = 0
+
+        for (index, block) in blocks.enumerated() {
+            let remainingColumns = 3 - columns.count
+            let remainingBlocks = blocks.count - index
+            if columns.count < 3,
+               !columns[columns.count - 1].isEmpty,
+               columnWeight >= target,
+               remainingBlocks >= remainingColumns {
+                columns.append([])
+                columnWeight = 0
+            }
+            columns[columns.count - 1].append(block)
+            columnWeight += weights[index]
+        }
+
+        while columns.count < 3 {
+            columns.append([])
+        }
+        return columns
     }
 
     @ViewBuilder
@@ -247,8 +331,21 @@ struct WidgetMarkdownView: View {
     private func inlineText(_ segments: [ColorSegment], baseSize: CGFloat) -> Text {
         let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
         let iconSize = max(11, baseSize * 1.15)
-        let maxGraphicWidth: CGFloat = family == .systemSmall ? 110 : 270
-        let maxGraphicHeight: CGFloat = family == .systemSmall ? 80 : 165
+        let maxGraphicWidth: CGFloat
+        let maxGraphicHeight: CGFloat
+        if isThreeColumnFamily {
+            maxGraphicWidth = 190
+            maxGraphicHeight = 140
+        } else if isExtraLargePortrait {
+            maxGraphicWidth = 280
+            maxGraphicHeight = 250
+        } else if family == .systemSmall {
+            maxGraphicWidth = 110
+            maxGraphicHeight = 80
+        } else {
+            maxGraphicWidth = 270
+            maxGraphicHeight = 165
+        }
         var result = Text("")
         for piece in GraphicMarkdown.pieces(from: segments) {
             switch piece {

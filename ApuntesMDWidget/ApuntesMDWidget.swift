@@ -70,6 +70,19 @@ struct NoteProvider: AppIntentTimelineProvider {
 }
 
 struct ApuntesMDWidget: Widget {
+    private var supportedFamilies: [WidgetFamily] {
+        if #available(macOS 27.0, *) {
+            return [
+                .systemSmall,
+                .systemMedium,
+                .systemLarge,
+                .systemExtraLarge,
+                .systemExtraLargePortrait
+            ]
+        }
+        return [.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge]
+    }
+
     var body: some WidgetConfiguration {
         AppIntentConfiguration(
             kind: SharedConstants.widgetKind,
@@ -80,7 +93,7 @@ struct ApuntesMDWidget: Widget {
         }
         .configurationDisplayName("ApuntesMD")
         .description("Mostrá una nota en el escritorio. Hacé clic para editarla.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .supportedFamilies(supportedFamilies)
         .contentMarginsDisabled()
     }
 }

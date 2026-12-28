@@ -2,11 +2,11 @@
 
 **ApuntesMD es un widget de escritorio para macOS** que muestra una nota en Markdown por cada instancia colocada en el escritorio. Al hacer clic en el widget se abre un editor Markdown para esa nota; al cerrar el editor, la aplicación se cierra por completo. Permite tener varias notas y varios widgets, cada uno con su propia nota, con guardado instantáneo y sin cuentas ni servicios en la nube.
 
-**Versión:** 1.0.7
+**Versión:** 1.0.8
 
 ## Funcionalidades principales
 
-- **Widget de escritorio nativo (WidgetKit)** en tamaños pequeño, mediano y grande, con fondo blanco, texto oscuro, ajuste de línea automático y comienzo siempre visible (título y primera parte de la nota).
+- **Widget de escritorio nativo (WidgetKit)** en tamaños pequeño, mediano, grande, **extragrande horizontal** (texto en tres columnas) y **extragrande vertical** (macOS 27+), con fondo blanco, texto oscuro, ajuste de línea automático y comienzo siempre visible.
 - **Una nota por widget**, con asignación automática de una nota distinta a cada instancia nueva.
 - **Clic en el widget → editor de la nota** directamente; cerrar el editor cierra la app (no queda en segundo plano).
 - **Editor Markdown** con lengüetas para todas las notas, título editable y vista previa desplazable.
@@ -24,7 +24,7 @@
 
 - **macOS 26 o superior** (desarrollado y probado en macOS 27).
 - **Mac con Apple Silicon (arm64)**.
-- Para **usar la app ya compilada**: descargar `ApuntesMD-1.0.7.dmg` desde [Releases](https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.7) y arrastrar `ApuntesMD.app` a Aplicaciones (la app tiene firma ad-hoc y no está notarizada; la primera vez se abre con clic derecho → Abrir).
+- Para **usar la app ya compilada**: descargar `ApuntesMD-1.0.8.dmg` desde [Releases](https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.8) y arrastrar `ApuntesMD.app` a Aplicaciones (la app tiene firma ad-hoc y no está notarizada; la primera vez se abre con clic derecho → Abrir).
 - Para **compilar desde el código fuente**: Xcode con SDK de macOS 26 o superior (probado con Xcode 27.3) y XcodeGen (probado con 2.49.1), más permisos de escritura en el proyecto y en `/Applications`.
 
 ---
@@ -70,7 +70,7 @@ La idea principal es tener tus notas Markdown siempre a la vista en el escritori
 
 ### Características principales
 
-- Widget nativo de macOS (WidgetKit) en tamaños pequeño, mediano y grande.
+- Widget nativo de macOS (WidgetKit) en tamaños pequeño, mediano, grande, extragrande vertical y extragrande horizontal (el horizontal reparte el texto en tres columnas).
 - Cada instancia del widget muestra **una sola nota**.
 - Al agregar un widget nuevo, ApuntesMD le asigna automáticamente una nota para que muestre contenido de inmediato.
 - Clic en el widget → se abre el editor directamente en esa nota.
@@ -175,8 +175,8 @@ macOS 26+ · Apple Silicon (arm64) · Xcode 27.3 (o SDK macOS 26+) · XcodeGen �
 ### 3.2 Instalar desde el DMG (sin compilar)
 
 1. Descargá el instalador desde la página de releases:
-   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.7** → archivo **`ApuntesMD-1.0.7.dmg`**.
-2. Hacé doble clic en `ApuntesMD-1.0.7.dmg` para montarlo. Se abre una ventana con:
+   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.8** → archivo **`ApuntesMD-1.0.8.dmg`**.
+2. Hacé doble clic en `ApuntesMD-1.0.8.dmg` para montarlo. Se abre una ventana con:
    - **`ApuntesMD.app`** (la aplicación).
    - Un acceso directo a **`/Applications`**.
    - **`MANUAL_DE_USUARIO.md`** (este manual), **`LICENSE`** y **`BootstrapIcons-LICENSE.txt`** (licencia MIT de los iconos).
@@ -252,7 +252,7 @@ Otros scripts útiles:
 ```bash
 ./scripts/build.sh   # solo compila y deja la app en build/ApuntesMD.app
 ./scripts/run.sh     # abre /Applications/ApuntesMD.app (si no está, la instala)
-./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.7.dmg
+./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.8.dmg
 ```
 
 ### 3.6 Primera apertura
@@ -294,7 +294,7 @@ Podés hacerlo de cualquiera de estas formas:
 En la galería:
 
 1. Escribí **ApuntesMD** en el buscador de widgets, o buscá la sección **ApuntesMD** en la barra lateral.
-2. Aparecen las vistas previas en los tamaños disponibles: **pequeño**, **mediano** y **grande**.
+2. Aparecen las vistas previas en los tamaños disponibles: **pequeño**, **mediano**, **grande**, **extragrande horizontal** y **extragrande vertical** (este último en macOS 27+).
 3. Arrastrá el tamaño que quieras al escritorio y soltalo.
 
 ### 4.3 Tamaños disponibles
@@ -304,6 +304,8 @@ En la galería:
 | **Pequeño** | Notas cortas o título y primeras líneas. |
 | **Mediano** | Notas de extensión media; más ancho y legible. |
 | **Grande** | Notas largas con varios párrafos o listas. |
+| **Extragrande horizontal** | Notas muy largas; el contenido se reparte automáticamente en **tres columnas** equilibradas. |
+| **Extragrande vertical** | Notas largas en formato vertical (macOS 27+); una sola columna con más altura. |
 
 Todos los tamaños muestran la misma nota: la que esté asignada a esa instancia. El contenido se adapta al espacio disponible y se recorta si no entra.
 
@@ -1007,7 +1009,7 @@ Después de regenerarlo, recompilá/instalá con `./scripts/install.sh`.
 
 ### 15.4 Tamaños y contenido
 
-- Tamaños soportados: **pequeño**, **mediano**, **grande**.
+- Tamaños soportados: **pequeño**, **mediano**, **grande**, **extragrande horizontal** (tres columnas de texto) y **extragrande vertical** (macOS 27+).
 - En el widget:
   - El título se muestra en una línea con icono de nota.
   - Los encabezados nivel 1 y 2 se muestran hasta dos líneas.
@@ -1063,7 +1065,7 @@ pluginkit -m -p com.apple.widgetkit-extension | grep -i apuntesmd
 Debería aparecer algo como:
 
 ```
-com.dnasta.apuntesmd.widget(1.0.7)
+com.dnasta.apuntesmd.widget(1.0.8)
 ```
 
 4. Si no aparece, reinstalá con `./scripts/install.sh`.
@@ -1299,7 +1301,7 @@ ApuntesMD/
 │   ├── build.sh                         Genera proyecto y compila
 │   ├── install.sh                       Instala en /Applications y registra widget
 │   ├── run.sh                           Abre la app instalada
-│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.7.dmg (app + manual + licencia)
+│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.8.dmg (app + manual + licencia)
 │   └── make_icon.swift                  Generador del icono
 ├── ApuntesMD.xcodeproj                  Generado por XcodeGen
 └── build/ApuntesMD.app                  Copia compilada
@@ -1314,7 +1316,7 @@ ApuntesMD/
   - `apuntesmd://edit/<uuid>` → abrir una nota
   - `apuntesmd://new` → crear una nota nueva
 - **Deployment target:** macOS 26.0
-- **Versión:** 1.0.7 (build 8)
+- **Versión:** 1.0.8 (build 9)
 - **Firma:** ad-hoc (`CODE_SIGN_IDENTITY: "-"`)
 - **Sandbox:** app sin sandbox; extensión de widget con App Sandbox (requisito de WidgetKit)
 
