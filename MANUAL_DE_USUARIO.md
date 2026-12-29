@@ -144,8 +144,8 @@ macOS 26+ · Apple Silicon (arm64) · Xcode 27.3 (o SDK macOS 26+) · XcodeGen �
 ### 3.2 Instalar desde el DMG (sin compilar)
 
 1. Descargá el instalador desde la página de releases:
-   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.10** → archivo **`ApuntesMD-1.0.10.dmg`**.
-2. Hacé doble clic en `ApuntesMD-1.0.10.dmg` para montarlo. Se abre una ventana con:
+   **https://github.com/dnasta/Apuntes-MD/releases/tag/v1.0.11** → archivo **`ApuntesMD-1.0.11.dmg`**.
+2. Hacé doble clic en `ApuntesMD-1.0.11.dmg` para montarlo. Se abre una ventana con:
    - **`ApuntesMD.app`** (la aplicación).
    - Un acceso directo a **`/Applications`**.
    - **`MANUAL_DE_USUARIO.md`** (este manual), **`LICENSE`** y **`BootstrapIcons-LICENSE.txt`** (licencia MIT de los iconos).
@@ -221,7 +221,7 @@ Otros scripts útiles:
 ```bash
 ./scripts/build.sh   # solo compila y deja la app en build/ApuntesMD.app
 ./scripts/run.sh     # abre /Applications/ApuntesMD.app (si no está, la instala)
-./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.10.dmg
+./scripts/make_dmg.sh # genera el instalador build/ApuntesMD-1.0.11.dmg
 ```
 
 ### 3.6 Primera apertura
@@ -664,7 +664,7 @@ Ejemplo de nota completa:
 
 ### 9.2 Detalles de renderizado
 
-- **Saltos de línea:** un salto de línea simple (Enter) dentro de un párrafo se conserva como salto de línea visible. Una línea en blanco (Enter dos veces) separa párrafos con un espacio vertical mayor. Varias líneas en blanco seguidas se colapsan en una sola separación de párrafo.
+- **Saltos de línea:** un salto de línea simple (Enter) dentro de un párrafo se conserva como salto de línea visible. Una línea en blanco (Enter dos veces) se muestra como una separación visible equivalente a una línea vacía entre bloques (párrafos, listas, etc.). Varias líneas en blanco seguidas se colapsan en una sola separación.
 - **Encabezados:** se muestran con tamaños crecientes y peso negrita según el nivel. En el widget, los niveles 1 y 2 se ven más grandes y en negrita; los niveles 3 a 6 más pequeños.
 - **Ajuste de línea en el widget:** los párrafos, listas, citas y encabezados se ajustan automáticamente en varias líneas según el ancho del widget.
 - **Código en línea:** el texto entre acentos graves (`` `código` ``) se muestra en gris, igual que el texto de los bloques de código.
@@ -1036,7 +1036,7 @@ pluginkit -m -p com.apple.widgetkit-extension | grep -i apuntesmd
 Debería aparecer algo como:
 
 ```
-com.dnasta.apuntesmd.widget(1.0.10)
+com.dnasta.apuntesmd.widget(1.0.11)
 ```
 
 4. Si no aparece, reinstalá con `./scripts/install.sh`.
@@ -1272,7 +1272,7 @@ ApuntesMD/
 │   ├── build.sh                         Genera proyecto y compila
 │   ├── install.sh                       Instala en /Applications y registra widget
 │   ├── run.sh                           Abre la app instalada
-│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.10.dmg (app + manual + licencia)
+│   ├── make_dmg.sh                      Genera build/ApuntesMD-1.0.11.dmg (app + manual + licencia)
 │   └── make_icon.swift                  Generador del icono
 ├── ApuntesMD.xcodeproj                  Generado por XcodeGen
 └── build/ApuntesMD.app                  Copia compilada
@@ -1287,7 +1287,7 @@ ApuntesMD/
   - `apuntesmd://edit/<uuid>` → abrir una nota
   - `apuntesmd://new` → crear una nota nueva
 - **Deployment target:** macOS 26.0
-- **Versión:** 1.0.10 (build 11)
+- **Versión:** 1.0.11 (build 12)
 - **Firma:** ad-hoc (`CODE_SIGN_IDENTITY: "-"`)
 - **Sandbox:** app sin sandbox; extensión de widget con App Sandbox (requisito de WidgetKit)
 

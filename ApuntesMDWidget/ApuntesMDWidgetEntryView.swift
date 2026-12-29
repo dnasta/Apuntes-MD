@@ -140,6 +140,7 @@ struct WidgetMarkdownView: View {
         case quote([ColorSegment])
         case code(String)
         case rule
+        case gap
     }
 
     private var isExtraLargePortrait: Bool {
@@ -175,38 +176,24 @@ struct WidgetMarkdownView: View {
                 let columns = splitIntoColumns(Array(blocks.prefix(maxBlocks)))
                 HStack(alignment: .top, spacing: 12) {
                     ForEach(Array(columns.enumerated()), id: \.offset) { _, columnBlocks in
-                        VStack(alignment: .leading, spacing: 4) {
-                            ForEach(Array(columnBlocks.enumerated()), id: \.offset) { index, block in
+                        VStack(alignment: .leading, spacing: 2) {
+                            ForEach(Array(columnBlocks.enumerated()), id: \.offset) { _, block in
                                 blockView(block)
-                                    .padding(.top, topSpacing(for: block, isFirst: index == 0))
                             }
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     }
                 }
             } else {
-                VStack(alignment: .leading, spacing: family == .systemSmall ? 2.5 : 4) {
-                    ForEach(Array(blocks.prefix(maxBlocks).enumerated()), id: \.offset) { index, block in
+                VStack(alignment: .leading, spacing: family == .systemSmall ? 1.5 : 2) {
+                    ForEach(Array(blocks.prefix(maxBlocks).enumerated()), id: \.offset) { _, block in
                         blockView(block)
-                            .padding(.top, topSpacing(for: block, isFirst: index == 0))
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    }
-
-    private func topSpacing(for block: BlockKind, isFirst: Bool) -> CGFloat {
-        guard !isFirst else { return 0 }
-        switch block {
-        case .paragraph:
-            return 4
-        case .quote, .code:
-            return 2
-        case .bullet, .ordered, .rule, .heading:
-            return 0
-        }
     }
 
     private func blockWeight(_ block: BlockKind) -> Double {
@@ -221,6 +208,8 @@ struct WidgetMarkdownView: View {
             return Double(max(1, text.count) + 8)
         case .rule:
             return 4
+        case .gap:
+            return 2
         }
     }
 
@@ -250,7 +239,12 @@ struct WidgetMarkdownView: View {
         while columns.count < 3 {
             columns.append([])
         }
-        return columns
+        return columns.map { column in
+            var cleaned = column
+            while let first = cleaned.first, isGap(first) { cleaned.removeFirst() }
+            while let last = cleaned.last, isGap(last) { cleaned.removeLast() }
+            return cleaned
+        }
     }
 
     @ViewBuilder
@@ -321,6 +315,10 @@ struct WidgetMarkdownView: View {
                 .fill(Color.black.opacity(0.10))
                 .frame(height: 1)
                 .padding(.vertical, 2)
+
+        case .gap:
+            Color.clear
+                .frame(height: family == .systemSmall ? 9 : 12)
         }
     }
 
@@ -438,6 +436,9 @@ struct WidgetMarkdownView: View {
 
             if cleaned.isEmpty {
                 flushParagraph()
+                if let last = result.last, !isGap(last) {
+                    result.append(.gap)
+                }
                 index += 1
                 continue
             }
@@ -486,7 +487,15 @@ struct WidgetMarkdownView: View {
         }
 
         flushParagraph()
+        while let last = result.last, isGap(last) {
+            result.removeLast()
+        }
         return result
+    }
+
+    private func isGap(_ block: BlockKind) -> Bool {
+        if case .gap = block { return true }
+        return false
     }
 
     private func parseHeading(_ line: String) -> (Int, String)? {

@@ -11,14 +11,14 @@ struct MarkdownPreview: View {
         case quote([ColorSegment])
         case code(String)
         case rule
+        case gap
     }
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 6) {
-                ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
+            LazyVStack(alignment: .leading, spacing: 3) {
+                ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
                     blockView(block)
-                        .padding(.top, topSpacing(for: block, isFirst: index == 0))
                 }
                 if blocks.isEmpty {
                     Text("Nada para previsualizar todavía.")
@@ -87,20 +87,10 @@ struct MarkdownPreview: View {
                 .fill(Color.black.opacity(0.12))
                 .frame(height: 1)
                 .padding(.vertical, 4)
-        }
-    }
 
-    private func topSpacing(for block: BlockKind, isFirst: Bool) -> CGFloat {
-        guard !isFirst else { return 0 }
-        switch block {
-        case .paragraph:
-            return 4
-        case .quote, .code:
-            return 2
-        case .bullet, .ordered, .rule:
-            return 0
-        case .heading:
-            return 0
+        case .gap:
+            Color.clear
+                .frame(height: 12)
         }
     }
 
@@ -193,6 +183,9 @@ struct MarkdownPreview: View {
 
             if cleaned.isEmpty {
                 flushParagraph()
+                if let last = blocks.last, !isGap(last) {
+                    blocks.append(.gap)
+                }
                 index += 1
                 continue
             }
@@ -241,7 +234,15 @@ struct MarkdownPreview: View {
         }
 
         flushParagraph()
+        while let last = blocks.last, isGap(last) {
+            blocks.removeLast()
+        }
         return blocks
+    }
+
+    private func isGap(_ block: BlockKind) -> Bool {
+        if case .gap = block { return true }
+        return false
     }
 
     private func parseHeading(_ line: String) -> (Int, String)? {
