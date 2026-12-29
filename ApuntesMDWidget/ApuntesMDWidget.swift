@@ -8,6 +8,7 @@ struct NoteEntry: TimelineEntry {
     let content: String
     let hasNote: Bool
     let isUnassigned: Bool
+    let displaySize: CGSize
 }
 
 struct NoteProvider: AppIntentTimelineProvider {
@@ -24,7 +25,8 @@ struct NoteProvider: AppIntentTimelineProvider {
             - Hacé clic para editar.
             """,
             hasNote: true,
-            isUnassigned: false
+            isUnassigned: false,
+            displaySize: context.displaySize
         )
     }
 
@@ -32,15 +34,15 @@ struct NoteProvider: AppIntentTimelineProvider {
         if context.isPreview {
             return placeholder(in: context)
         }
-        return makeEntry(for: configuration)
+        return makeEntry(for: configuration, size: context.displaySize)
     }
 
     func timeline(for configuration: NoteWidgetConfigurationIntent, in context: Context) async -> Timeline<NoteEntry> {
-        let entry = makeEntry(for: configuration)
+        let entry = makeEntry(for: configuration, size: context.displaySize)
         return Timeline(entries: [entry], policy: .never)
     }
 
-    private func makeEntry(for configuration: NoteWidgetConfigurationIntent) -> NoteEntry {
+    private func makeEntry(for configuration: NoteWidgetConfigurationIntent, size: CGSize) -> NoteEntry {
         let notes = SharedNoteStorage.loadNotes()
         let configuredID = configuration.noteID
 
@@ -52,7 +54,8 @@ struct NoteProvider: AppIntentTimelineProvider {
                 title: "",
                 content: "",
                 hasNote: false,
-                isUnassigned: notes.isEmpty ? false : true
+                isUnassigned: notes.isEmpty ? false : true,
+                displaySize: size
             )
         }
 
@@ -64,7 +67,8 @@ struct NoteProvider: AppIntentTimelineProvider {
             title: note.displayTitle,
             content: note.content,
             hasNote: true,
-            isUnassigned: false
+            isUnassigned: false,
+            displaySize: size
         )
     }
 }
