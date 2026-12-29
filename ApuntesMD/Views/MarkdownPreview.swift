@@ -16,8 +16,9 @@ struct MarkdownPreview: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 6) {
-                ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
+                ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
                     blockView(block)
+                        .padding(.top, topSpacing(for: block, isFirst: index == 0))
                 }
                 if blocks.isEmpty {
                     Text("Nada para previsualizar todavía.")
@@ -47,7 +48,7 @@ struct MarkdownPreview: View {
         case .paragraph(let text):
             inlineText(text, baseSize: 13.5)
                 .font(.system(size: 13.5))
-                .lineSpacing(3)
+                .lineSpacing(2.5)
 
         case .bullet(let text):
             HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -86,6 +87,20 @@ struct MarkdownPreview: View {
                 .fill(Color.black.opacity(0.12))
                 .frame(height: 1)
                 .padding(.vertical, 4)
+        }
+    }
+
+    private func topSpacing(for block: BlockKind, isFirst: Bool) -> CGFloat {
+        guard !isFirst else { return 0 }
+        switch block {
+        case .paragraph:
+            return 4
+        case .quote, .code:
+            return 2
+        case .bullet, .ordered, .rule:
+            return 0
+        case .heading:
+            return 0
         }
     }
 
@@ -150,7 +165,7 @@ struct MarkdownPreview: View {
 
         func appendParagraphLine(_ lineSegments: [ColorSegment]) {
             if !paragraph.isEmpty {
-                ColorMarkdown.appendSegments([ColorSegment(text: " ", hex: nil)], to: &paragraph)
+                ColorMarkdown.appendSegments([ColorSegment(text: "\n", hex: nil)], to: &paragraph)
             }
             ColorMarkdown.appendSegments(lineSegments, to: &paragraph)
         }

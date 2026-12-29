@@ -175,8 +175,9 @@ struct WidgetMarkdownView: View {
                 HStack(alignment: .top, spacing: 12) {
                     ForEach(Array(columns.enumerated()), id: \.offset) { _, columnBlocks in
                         VStack(alignment: .leading, spacing: 4) {
-                            ForEach(Array(columnBlocks.enumerated()), id: \.offset) { _, block in
+                            ForEach(Array(columnBlocks.enumerated()), id: \.offset) { index, block in
                                 blockView(block)
+                                    .padding(.top, topSpacing(for: block, isFirst: index == 0))
                             }
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -184,14 +185,27 @@ struct WidgetMarkdownView: View {
                 }
             } else {
                 VStack(alignment: .leading, spacing: family == .systemSmall ? 2.5 : 4) {
-                    ForEach(Array(blocks.prefix(maxBlocks).enumerated()), id: \.offset) { _, block in
+                    ForEach(Array(blocks.prefix(maxBlocks).enumerated()), id: \.offset) { index, block in
                         blockView(block)
+                            .padding(.top, topSpacing(for: block, isFirst: index == 0))
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func topSpacing(for block: BlockKind, isFirst: Bool) -> CGFloat {
+        guard !isFirst else { return 0 }
+        switch block {
+        case .paragraph:
+            return 4
+        case .quote, .code:
+            return 2
+        case .bullet, .ordered, .rule, .heading:
+            return 0
+        }
     }
 
     private func blockWeight(_ block: BlockKind) -> Double {
@@ -393,7 +407,7 @@ struct WidgetMarkdownView: View {
 
         func appendParagraphLine(_ lineSegments: [ColorSegment]) {
             if !paragraph.isEmpty {
-                ColorMarkdown.appendSegments([ColorSegment(text: " ", hex: nil)], to: &paragraph)
+                ColorMarkdown.appendSegments([ColorSegment(text: "\n", hex: nil)], to: &paragraph)
             }
             ColorMarkdown.appendSegments(lineSegments, to: &paragraph)
         }
