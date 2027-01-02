@@ -12,6 +12,7 @@ struct MarkdownPreview: View {
         case code(String)
         case rule
         case gap
+        case task(Bool, [ColorSegment])
     }
 
     var body: some View {
@@ -53,6 +54,13 @@ struct MarkdownPreview: View {
         case .bullet(let text):
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text("•").foregroundStyle(.black.opacity(0.45))
+                inlineText(text, baseSize: 13.5).font(.system(size: 13.5))
+            }
+
+        case .task(let checked, let text):
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(checked ? "☑" : "☐")
+                    .foregroundStyle(checked ? Color.accentColor : Color.black.opacity(0.55))
                 inlineText(text, baseSize: 13.5).font(.system(size: 13.5))
             }
 
@@ -208,7 +216,16 @@ struct MarkdownPreview: View {
             if cleaned.hasPrefix("- ") || cleaned.hasPrefix("* ") || cleaned.hasPrefix("+ ") {
                 flushParagraph()
                 let content = ColorMarkdown.dropFirstCharacters(2, from: segments)
-                blocks.append(.bullet(content))
+                let contentText = ColorMarkdown.joinedText(content)
+                if contentText.hasPrefix("[ ]") || contentText.hasPrefix("[x]") || contentText.hasPrefix("[X]") {
+                    let checked = !contentText.hasPrefix("[ ]")
+                    let rest = contentText.dropFirst(3)
+                    let dropCount = 3 + (rest.hasPrefix(" ") ? 1 : 0)
+                    let taskText = ColorMarkdown.dropFirstCharacters(dropCount, from: content)
+                    blocks.append(.task(checked, taskText))
+                } else {
+                    blocks.append(.bullet(content))
+                }
                 index += 1
                 continue
             }

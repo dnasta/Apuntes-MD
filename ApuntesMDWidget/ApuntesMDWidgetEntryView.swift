@@ -141,6 +141,7 @@ struct WidgetMarkdownView: View {
         case code(String)
         case rule
         case gap
+        case task(Bool, [ColorSegment])
     }
 
     private var isExtraLargePortrait: Bool {
@@ -200,7 +201,7 @@ struct WidgetMarkdownView: View {
         switch block {
         case .heading(let level, let text):
             return Double(ColorMarkdown.joinedText(text).count + level * 4 + 8)
-        case .paragraph(let text), .bullet(let text), .quote(let text):
+        case .paragraph(let text), .bullet(let text), .quote(let text), .task(_, let text):
             return Double(max(1, ColorMarkdown.joinedText(text).count) + 6)
         case .ordered(_, let text):
             return Double(max(1, ColorMarkdown.joinedText(text).count) + 6)
@@ -268,6 +269,18 @@ struct WidgetMarkdownView: View {
         case .bullet(let text):
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text("•").foregroundStyle(Color.black.opacity(0.4))
+                inlineText(text, baseSize: 13 * scale)
+                    .foregroundStyle(Color.black.opacity(0.80))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .font(.system(size: 13 * scale))
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+        case .task(let checked, let text):
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(checked ? "☑" : "☐")
+                    .foregroundStyle(checked ? Color.accentColor : Color.black.opacity(0.55))
                 inlineText(text, baseSize: 13 * scale)
                     .foregroundStyle(Color.black.opacity(0.80))
                     .fixedSize(horizontal: false, vertical: true)
@@ -461,7 +474,16 @@ struct WidgetMarkdownView: View {
             if cleaned.hasPrefix("- ") || cleaned.hasPrefix("* ") || cleaned.hasPrefix("+ ") {
                 flushParagraph()
                 let content = ColorMarkdown.dropFirstCharacters(2, from: segments)
-                result.append(.bullet(content))
+                let contentText = ColorMarkdown.joinedText(content)
+                if contentText.hasPrefix("[ ]") || contentText.hasPrefix("[x]") || contentText.hasPrefix("[X]") {
+                    let checked = !contentText.hasPrefix("[ ]")
+                    let rest = contentText.dropFirst(3)
+                    let dropCount = 3 + (rest.hasPrefix(" ") ? 1 : 0)
+                    let taskText = ColorMarkdown.dropFirstCharacters(dropCount, from: content)
+                    result.append(.task(checked, taskText))
+                } else {
+                    result.append(.bullet(content))
+                }
                 index += 1
                 continue
             }
